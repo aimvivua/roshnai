@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>रोशनाई</title>
+<meta name="claude:search" content="A personal Hindi diary and companion app for a Class 12 student preparing for board exams and NEET UG. She writes diary pages with moods, photos and doodles, tracks NCERT chapters, focus time and mock tests, and keeps lists of books, songs, films and her dog friends. Warm village-at-dusk illustration, indigo ink and mustard yellow, Devanagari type. Like a journaling app, study planner and scrapbook in one.">
+<meta name="theme-color" content="#2d3c91">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="रोशनाई">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232d3c91'/%3E%3Cpath d='M20 46c6-14 14-24 26-30-4 12-12 22-24 30z' fill='%23f0b429'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Mukta:wght@400;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7edf1,#14162d);--card:light-dark(#fffafc,#1e2142);--ink:light-dark(#1c2150,#f2ebf3);--mute:light-dark(#6a6687,#aaa4c6);--line:light-dark(#ead9e1,#30335f);--ind:light-dark(#2d3c91,#a3b3ff);--btxt:light-dark(#fff,#14162d);--gul:light-dark(#d83b57,#ff7a90);--haldi:#f0b429;--leaf:light-dark(#557a34,#9cc27a);--paper:light-dark(#fffdf7,#232649);--rule:light-dark(#dde3f4,#363c6e);--r:18px;--hf:'Tiro Devanagari Hindi',Georgia,serif;--bf:'Mukta',system-ui,sans-serif;--kf:'Kalam','Mukta',cursive}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--bf);overflow-x:clip;padding-bottom:calc(86px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:var(--hf);font-weight:400;line-height:1.15;margin:0}
+p{margin:.3em 0}
+button,input,textarea,select{font:inherit;color:inherit}
+a{color:var(--ind)}
+:focus-visible{outline:3px solid var(--haldi);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:14px 0}
+.card h2{font-size:23px;margin-bottom:10px}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 0 6px}
+.ph h1{font-size:clamp(32px,8vw,44px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--ind);color:var(--btxt);cursor:pointer;font-weight:600;text-decoration:none;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--ind);border:1.5px solid var(--ind)}
+.btn.sm{min-height:38px;padding:0 13px;font-size:15px}
+.btn.gul{background:var(--gul)}
+.btn.danger{color:var(--gul);border-color:var(--gul)}
+.btn:disabled{opacity:.5}
+input:not([type=checkbox]):not([type=range]):not([type=file]),textarea,select{width:100%;min-height:44px;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+textarea{resize:vertical}
+label.f{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1 1 140px}
+.row>.btn{flex:0 0 auto}
+.seg{display:flex;gap:6px;overflow-x:auto;padding:6px 0;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.soft{color:var(--mute);font-size:15px}
+.tag{display:inline-block;font-size:13px;padding:1px 9px;border-radius:99px;background:var(--line);color:var(--ink)}
+.empty{text-align:center;color:var(--mute);padding:28px 10px}
+.pb{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.pb i{display:block;height:100%;background:var(--gul);border-radius:99px}
+.chk{display:flex;align-items:center;gap:10px;padding:6px 0}
+.chk input[type=checkbox]{width:24px;height:24px;accent-color:var(--gul);flex:none}
+.chk .t{flex:1}
+.chk.done .t{text-decoration:line-through;color:var(--mute)}
+.xs{background:none;border:0;color:var(--mute);font-size:22px;width:40px;height:40px;cursor:pointer;flex:none}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.gal button{padding:0;border:0;background:var(--line);border-radius:10px;overflow:hidden;cursor:pointer;aspect-ratio:1}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;z-index:80;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+.inst{display:flex;gap:14px;align-items:flex-start;border:2px solid var(--haldi)}
+.inst svg{flex:none;border-radius:14px}
+.inst h2{margin-bottom:4px}
+ol.steps{padding-left:22px;margin:8px 0}ol.steps li{margin:8px 0}
+.foot{text-align:center;color:var(--mute);font-size:13px;padding:24px 0 8px}
+</style>
+
+<style>
+nav.bar{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,150px));justify-content:center;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:30}
+nav.bar a{display:flex;flex-direction:column;align-items:center;gap:1px;padding:9px 0 8px;color:var(--mute);text-decoration:none;font-size:13px}
+nav.bar a.on{color:var(--gul)}
+.pill{position:fixed;right:14px;bottom:calc(92px + env(safe-area-inset-bottom));background:var(--gul);color:#fff;border-radius:999px;padding:8px 16px;z-index:31;text-decoration:none;font-weight:700;display:none}
+.pill.on{display:block}
+</style>
+<nav class="bar" id="bar">
+  <a href="#aaj" data-n="aaj"><span class="ni"></span>आज</a>
+  <a href="#diary" data-n="diary"><span class="ni"></span>डायरी</a>
+  <a href="#padhai" data-n="padhai"><span class="ni"></span>पढ़ाई</a>
+  <a href="#rang" data-n="rang"><span class="ni"></span>रंग</a>
+  <a href="#kona" data-n="kona"><span class="ni"></span>कोना</a>
+</nav>
+<a class="pill" id="pill" href="#padhai">फ़ोकस</a>
+
+<style>
+.hero{position:relative;height:min(44vh,300px);min-height:230px;overflow:hidden}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-t{position:absolute;top:0;left:0;right:0;max-width:760px;margin:0 auto;padding:22px 20px}
+.hero-t h1{font-size:clamp(32px,8.5vw,50px)}
+.hero-t .place{font-size:14px;opacity:.9;margin:0 0 4px}
+.count{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:-34px;position:relative}
+.cd{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.cd b{display:block;font-family:var(--hf);font-weight:400;font-size:42px;line-height:1;color:var(--gul)}
+.cd span{font-size:14px;color:var(--mute)}
+.cd em{display:block;font-style:normal;font-weight:700;margin-top:4px}
+.cd small{color:var(--mute);font-size:13px}
+.sher{background:var(--ind);color:var(--btxt);border:0;position:relative}
+.sher-t{font-family:var(--hf);font-size:21px;white-space:pre-line;line-height:1.7;margin:4px 0 6px}
+.sher .by{opacity:.85;font-size:15px}
+.sher .save{position:absolute;top:10px;right:10px;background:none;border:0;color:inherit;width:44px;height:44px;cursor:pointer}
+.moods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mood{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px;border-radius:14px;border:2px solid transparent;background:var(--paper);cursor:pointer;font-size:14px}
+.mood.on{border-color:var(--gul)}
+.moods.sm .mood{flex-direction:row;justify-content:center;font-size:13px;gap:6px}
+.cups{display:flex;gap:4px;flex-wrap:wrap}
+.cups button{background:none;border:0;padding:2px;cursor:pointer;color:var(--ind);width:40px;height:48px}
+.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.qk{border-radius:var(--r);padding:14px 16px;min-height:118px;color:#fff;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.qk b{font-family:var(--hf);font-weight:400;font-size:22px;line-height:1.2}
+.qk span{font-size:14px;opacity:.92;line-height:1.35}
+.dogs-q{display:flex;gap:10px;overflow-x:auto;padding:4px 0}
+.dq{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;cursor:pointer;font-size:14px;width:72px}
+.dq .av{width:60px;height:60px;border-radius:50%;overflow:hidden;background:var(--line);border:3px solid transparent;display:grid;place-items:center;color:var(--mute)}
+.dq.on .av{border-color:var(--haldi)}
+.dq img{width:100%;height:100%;object-fit:cover}
+.gr input{margin:4px 0}
+</style>
+<main id="view"></main>
+
+<style>
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:13px}
+.cal .h{color:var(--mute)}
+.cal .d{aspect-ratio:1;display:grid;place-items:center;border-radius:10px;background:var(--paper);position:relative}
+.cal .d.w{background:var(--ind);color:var(--btxt)}
+.cal .d.t{outline:2px solid var(--gul)}
+.entry{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;margin:8px 0;cursor:pointer}
+.ed{flex:none;width:52px;text-align:center;line-height:1.1}
+.ed b{display:block;font-family:var(--hf);font-weight:400;font-size:30px;color:var(--gul)}
+.ed span{font-size:13px;color:var(--mute)}
+.eb{flex:1}
+.eb h3{font-size:19px;margin-bottom:2px}
+.eb p{font-size:15px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0}
+.eth{width:54px;height:54px;border-radius:10px;object-fit:cover;flex:none}
+.mh{font-family:var(--hf);font-size:20px;margin:18px 0 4px;color:var(--mute)}
+.paper{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+.paper.line textarea,.paper.line .txt{background-image:repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px);background-attachment:local}
+.paper.purana{background-color:light-dark(#f4e6cb,#2d2a40)}
+.paper textarea{width:100%;border:0;background:transparent;line-height:32px;padding:0;min-height:360px;border-radius:0}
+.paper .txt{line-height:32px;white-space:pre-wrap}
+.hand textarea,.hand .txt{font-family:var(--kf);font-size:20px}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.thumbs .th{position:relative;width:84px;height:84px}
+.thumbs img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+.thumbs .th button{position:absolute;top:-8px;right:-8px;width:30px;height:30px;border-radius:50%;border:0;background:var(--gul);color:#fff;cursor:pointer}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.vimgs img{width:100%;border-radius:12px;margin:6px 0;display:block}
+.lock{text-align:center;padding-top:60px;max-width:360px}
+.lock input{text-align:center;font-size:24px!important;letter-spacing:.4em;margin:16px 0 10px}
+</style>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(10,10,35,.5);display:flex;align-items:flex-end;justify-content:center}
+.pane{background:var(--bg);width:100%;max-width:760px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:0 16px calc(24px + env(safe-area-inset-bottom))}
+.sheet.full .pane{max-height:100vh;height:100%;border-radius:0}
+.pane-h{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;background:var(--bg);padding:14px 0 10px;z-index:2}
+.pane-h h2{flex:1;font-size:22px}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:22px;flex:none}
+.letter{font-family:var(--kf);font-size:20px;line-height:32px;white-space:pre-line;background:var(--paper);background-image:repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px);border-radius:14px;padding:16px 18px;background-position:0 16px;border:1px solid var(--line)}
+.bigimg{width:100%;border-radius:14px;display:block}
+</style>
+
+<style>
+.ch{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+.ch .nm{flex:1;font-size:16px;line-height:1.35}
+.ch .nm small{display:block;color:var(--mute);font-size:12px}
+.pips{display:flex;gap:4px;background:none;border:0;padding:10px 4px;cursor:pointer}
+.pips i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--mute)}
+.pips i.f{background:var(--leaf);border-color:var(--leaf)}
+.pyq{border:1px solid var(--line);background:none;border-radius:8px;font-size:12px;padding:4px 7px;cursor:pointer;color:var(--mute)}
+.pyq.on{background:var(--haldi);border-color:var(--haldi);color:#1c2150;font-weight:700}
+.sbar{display:grid;grid-template-columns:90px minmax(0,1fr) 44px;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.ring{display:block;margin:6px auto;width:min(240px,70vw);height:auto}
+.tbig{font-family:var(--hf);font-size:46px;text-anchor:middle;fill:var(--ink)}
+.bars .b{display:grid;grid-template-columns:64px minmax(0,1fr) 62px;gap:8px;align-items:center;font-size:14px;margin:5px 0}
+.bars .b i{display:block;height:18px;border-radius:6px;background:var(--ind)}
+.bars .b i.g{background:var(--leaf)}
+#tchart{width:100%;height:200px;display:block}
+.tl{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+</style>
+
+<style>
+.cvwrap{background:#fffdf7;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+#cv{display:block;width:100%;touch-action:none;cursor:crosshair}
+.pal{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.sw{width:36px;height:36px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.sw.on{box-shadow:0 0 0 3px var(--gul)}
+.sz{min-width:44px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.sz.on{border-color:var(--gul);color:var(--gul);font-weight:700}
+.pals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pals div{border-radius:14px;overflow:hidden;border:1px solid var(--line);font-size:14px}
+.pals i{display:flex;height:46px}
+.pals i b{flex:1}
+.pals span{display:block;padding:6px 10px;background:var(--card)}
+details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+ol.tips{padding-left:20px;margin:6px 0}
+ol.tips li{margin:6px 0}
+</style>
+
+<style>
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.tile{border-radius:var(--r);padding:14px 16px;min-height:128px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.tile .ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.tile b{font-family:var(--hf);font-weight:400;font-size:21px;line-height:1.2}
+.tile span{font-size:14px;color:var(--mute);line-height:1.3}
+.back{display:inline-flex;align-items:center;gap:4px;min-height:44px;text-decoration:none;color:var(--mute);margin-top:12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin:8px 0}
+.item h3{font-size:19px}
+.item .meta{color:var(--mute);font-size:14px}
+.stars{display:flex;gap:0}
+.stars button{background:none;border:0;font-size:24px;width:36px;height:40px;cursor:pointer;color:var(--line);padding:0}
+.stars button.on{color:var(--haldi)}
+.env{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:8px 0;cursor:pointer}
+.env .sl{flex:none;width:58px;height:42px;position:relative}
+.env b{font-family:var(--hf);font-weight:400;font-size:19px;display:block;line-height:1.25}
+.env small{color:var(--mute)}
+.breath{width:190px;height:190px;border-radius:50%;margin:16px auto 8px;background:radial-gradient(circle,var(--haldi),var(--gul));transform:scale(.55);transition:transform 4s ease-in-out;display:grid;place-items:center}
+.bt{text-align:center;font-family:var(--hf);font-size:24px;min-height:36px}
+.dots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--line)}
+.dog{display:flex;gap:12px;align-items:flex-start}
+.dog .av{width:84px;height:84px;border-radius:16px;overflow:hidden;flex:none;background:var(--line);display:grid;place-items:center;color:var(--mute)}
+.dog .av img{width:100%;height:100%;object-fit:cover}
+.ln{font-family:var(--hf);font-size:18px;white-space:pre-line;border-left:3px solid var(--haldi);padding:2px 0 2px 12px;margin:10px 0}
+</style>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="sheetRoot"></div>
+
+<script>
+{
+/* ============ बदलने लायक़ सामग्री (Raahi यहाँ से चिट्ठियाँ, शेर वग़ैरह बदल सकते हैं) ============ */
+const LETTERS=[
+["dull","जब पढ़ाई में मन न लगे","ख़ुशी,\nआज किताब खोलते ही आँखें भारी हो रही हैं न? कोई बात नहीं। हर दिन पहाड़ नहीं चढ़ा जाता।\nआज बस इतना करो: पच्चीस मिनट का एक टाइमर, और वो अध्याय जो सबसे आसान लगे। बायो के डायग्राम बना लो, या पिछले हफ़्ते का पढ़ा दोहरा लो। मन लगने का इंतज़ार मत करना, वो अक्सर काम शुरू करने के बाद आता है।\nऔर अगर पच्चीस मिनट बाद भी न लगे, तो बाहर निकलो, अपने किसी कुत्ते दोस्त से मिल आओ। कल फिर देखेंगे।\n\nराही"],
+["test","जब कोई टेस्ट बिगड़ जाए","ख़ुशी,\nएक टेस्ट का नंबर बस इतना बताता है कि उस दिन, उन सवालों पर, क्या हुआ। तुम कौन हो, ये नहीं बताता।\nआज रो लेना हो तो रो लो। फिर कल एक काम करना: हर ग़लत सवाल के आगे लिखना कि ग़लती किस तरह की थी। पढ़ा नहीं था, भूल गई, या जल्दी में पढ़ा। यही सूची तुम्हारी अगली सीढ़ी है।\nजो लोग NEET निकालते हैं, उनके भी कई टेस्ट ख़राब गए होते हैं। फ़र्क़ बस इतना है कि वो रुके नहीं।\n\nराही"],
+["board","बोर्ड के पहले पेपर की सुबह","ख़ुशी,\nआज हिंदी का पेपर है, और हिंदी तो तुम्हारी अपनी है। जितनी किताबें तुमने शौक़ से पढ़ी हैं, आज वो सब तुम्हारे साथ बैठेंगी।\nपेपर मिलते ही पाँच मिनट उसे पूरा पढ़ना। जो सबसे अच्छा आता है, वहीं से शुरू करना। लिखावट साफ़ रखना, हाशिया छोड़ना। घबराहट हो तो कलम रखकर तीन लंबी साँसें।\nनिकलने से पहले एडमिट कार्ड, दो पेन और पानी की बोतल देख लेना। बाक़ी सब तुम पहले ही कर चुकी हो।\n\nराही"],
+["doubt","जब ख़ुद पर शक हो","ख़ुशी,\nएक लड़की जो धतुरीटोला में बैठकर बोर्ड और NEET दोनों की तैयारी करती है, रेणु और प्रेमचंद पढ़ती है, ऐसी तस्वीरें खींचती है कि लोग रुककर देखें, और जिससे गाँव के कुत्ते भी दोस्ती करते हैं, उस पर शक? मुझे तो नहीं होता।\nशक होना बुरा नहीं, इसका मतलब है तुम्हें परवाह है। बस उसे फ़ैसले मत लेने देना।\nअपनी डायरी के पुराने पन्ने पलटो। देखो कहाँ से चलकर यहाँ तक आई हो।\n\nराही"],
+["khush","जब बहुत ख़ुश हो","ख़ुशी,\nअरे वाह! जो भी हुआ है, उसे पूरा जी लो। आज पढ़ाई थोड़ी कम हो जाए तो चलेगा।\nएक तस्वीर खींचो और डायरी में आज की तारीख़ के आगे सब कुछ लिख दो, ताकि किसी उदास दिन ये पन्ना खोलकर याद कर सको कि ऐसे दिन भी आते हैं।\nतुम्हारा नाम ही ख़ुशी है। ये सबसे ज़्यादा तुम पर ही जँचती है।\n\nराही"],
+["akela","जब अकेला लगे","ख़ुशी,\nतैयारी के दिन थोड़े अकेले होते हैं। दोस्त अलग रास्तों पर, घर वाले अपने कामों में, और तुम किताबों के साथ।\nपर ये वो वक़्त भी है जब तुम अपने आप से दोस्ती कर रही हो। फिर भी मन भारी हो तो किसी अपने को फ़ोन कर लेना, मुझे भी। एक ग़ज़ल लगाओ, छत पर जाकर आसमान देखो।\nतुम अकेली नहीं हो। बस थोड़ी देर के लिए शांत हो।\n\nराही"],
+["neet","NEET से एक रात पहले","ख़ुशी,\nआज कुछ नया मत पढ़ना। छोटे नोट्स पलट लो और जल्दी सो जाओ, आज नींद ही सबसे बड़ा रिवीज़न है।\nएडमिट कार्ड, फ़ोटो, पहचान पत्र, सब एक थैली में रखकर दरवाज़े के पास रख दो। ड्रेस कोड एक बार देख लेना।\nकल सवाल कठिन लगें तो याद रखना, वो सबके लिए कठिन हैं। जो आता है, पहले वो करना। तुमने ये दिन ईमानदारी से जिए हैं। कल बस उन्हें काग़ज़ पर उतारना है।\n\nराही"],
+["result","जिस दिन रिज़ल्ट आए","ख़ुशी,\nये लिफ़ाफ़ा रिज़ल्ट वाले दिन के लिए है, नतीजा चाहे जो हो।\nमन का आया है तो बधाई हो, डॉक्टर साहिबा! ख़ूब मिठाई बँटवाना।\nऔर अगर नहीं आया, तो सुनो: रास्ते ख़त्म नहीं होते, बस मुड़ जाते हैं। हम साथ बैठकर अगला क़दम तय करेंगे।\nमुझे तुम पर गर्व नतीजे की वजह से नहीं, उस मेहनत की वजह से है जो मैंने तुम्हें करते देखा है।\n\nराही"]
+];
+const QUOTES=[
+["धीरे-धीरे रे मना, धीरे सब कुछ होय।\nमाली सींचे सौ घड़ा, ऋतु आए फल होय॥","कबीर"],
+["सितारों से आगे जहाँ और भी हैं\nअभी इश्क़ के इम्तिहाँ और भी हैं","अल्लामा इक़बाल"],
+["काल करे सो आज कर, आज करे सो अब।\nपल में परलय होएगी, बहुरि करेगा कब॥","कबीर"],
+["हम को मालूम है जन्नत की हक़ीक़त लेकिन\nदिल के ख़ुश रखने को 'ग़ालिब' ये ख़याल अच्छा है","मिर्ज़ा ग़ालिब"],
+["जिन खोजा तिन पाइया, गहरे पानी पैठ।\nमैं बपुरा बूडन डरा, रहा किनारे बैठ॥","कबीर"],
+["रहिमन धागा प्रेम का, मत तोड़ो चटकाय।\nटूटे से फिर ना जुरे, जुरे गाँठ परि जाय॥","रहीम"],
+["ख़ुदी को कर बुलंद इतना कि हर तक़दीर से पहले\nख़ुदा बंदे से ख़ुद पूछे बता तेरी रज़ा क्या है","अल्लामा इक़बाल"],
+["आज का एक पन्ना, कल की पूरी किताब बनता है।","रोशनाई"],
+["रंज से ख़ूगर हुआ इंसाँ तो मिट जाता है रंज\nमुश्किलें मुझ पर पड़ीं इतनी कि आसाँ हो गईं","मिर्ज़ा ग़ालिब"],
+["पोथी पढ़ि पढ़ि जग मुआ, पंडित भया न कोय।\nढाई आखर प्रेम का, पढ़े सो पंडित होय॥","कबीर"],
+["पत्ता पत्ता बूटा बूटा हाल हमारा जाने है\nजाने न जाने गुल ही न जाने बाग़ तो सारा जाने है","मीर तक़ी मीर"],
+["सकल पदारथ एहि जग माहीं।\nकरमहीन नर पावत नाहीं॥","तुलसीदास"],
+["धतुरीटोला की पगडंडी भी किसी बड़े अस्पताल के गलियारे तक जाती है।\nबस रोज़ थोड़ा चलना है।","रोशनाई"],
+["रहिमन देखि बड़ेन को, लघु न दीजिए डारि।\nजहाँ काम आवे सुई, कहा करे तरवारि॥","रहीम"],
+["हज़ारों ख़्वाहिशें ऐसी कि हर ख़्वाहिश पे दम निकले\nबहुत निकले मिरे अरमान लेकिन फिर भी कम निकले","मिर्ज़ा ग़ालिब"],
+["मन के हारे हार है, मन के जीते जीत।","कबीर"],
+["राह-ए-दूर-ए-इश्क़ में रोता है क्या\nआगे आगे देखिए होता है क्या","मीर तक़ी मीर"],
+["निज भाषा उन्नति अहै, सब उन्नति को मूल।\nबिन निज भाषा ज्ञान के, मिटत न हिय को सूल॥","भारतेंदु हरिश्चंद्र"],
+["थकान भी पढ़ाई का हिस्सा है।\nउसे गिनो मत, बस थोड़ा आराम दो।","रोशनाई"],
+["ऐसी बानी बोलिए, मन का आपा खोय।\nऔरन को सीतल करै, आपहु सीतल होय॥","कबीर"],
+["दिल-ए-नादाँ तुझे हुआ क्या है\nआख़िर इस दर्द की दवा क्या है","मिर्ज़ा ग़ालिब"],
+["बुरा जो देखन मैं चला, बुरा न मिलिया कोय।\nजो दिल खोजा आपना, मुझसा बुरा न कोय॥","कबीर"]
+];
+const PROMPTS=["आज की सबसे छोटी ख़ुशी क्या थी?","आज कौन-सी बात पढ़ी जो दिमाग़ में अटक गई?","अगर आज का दिन एक गाना होता, तो कौन-सा होता?","गाँव में आज क्या बदला-बदला दिखा? मौसम, खेत, लोग?","किसी एक दोस्त के बारे में लिखो, इंसान हो या कुत्ता।","दस साल बाद की डॉ. ख़ुशी को एक चिट्ठी।","आज किस बात पर ग़ुस्सा आया, और क्यों?","आज ख़ुद को किस बात पर शाबाशी दोगी?","जो किताब पढ़ रही हो, उसका कौन-सा किरदार तुम जैसा है?","आज की सबसे सुंदर रोशनी कहाँ दिखी?","कोई डर जो आज थोड़ा छोटा लगा।","माँ या पापा की कोई बात जो आज याद रह गई।","पढ़ाई से बाहर आज क्या नया सीखा?","एक चीज़ जिसे बदलना चाहती हो, और उसका पहला छोटा क़दम।","आज की चाय के साथ क्या सोचा?","आज किसी को ख़त लिखती, तो किसे, और क्या?","आज का वो पल जब बेवजह हँसी आ गई।","कोई शेर या पंक्ति जो आज दिल को छू गई, और क्यों।"];
+const DOODLES=["भाप छोड़ता चाय का कप","गाँव की पगडंडी","तुम्हारा सबसे प्यारा कुत्ता दोस्त","एक किताब जिसमें से फूल उग रहे हों","सरसों का खेत","गंगा पर डूबता सूरज","स्टेथोस्कोप वाली भविष्य की ख़ुशी","आज का मूड, एक बादल बनकर","झुमकों का नया डिज़ाइन","गाँव का हैंडपंप","चाँद और लालटेन","एक DNA जिसकी सीढ़ी पर तितलियाँ बैठी हों","पसंदीदा दुपट्टे का पैटर्न","खिड़की से दिखता आसमान","कल रात का सपना","आम का पेड़","चाय पीता हुआ माइटोकॉन्ड्रिया","ग़ज़ल बजाता पुराना रेडियो","मेहँदी का एक नया डिज़ाइन","अपना कमरा, ऊपर से"];
+const CHALLENGES=[["सुनहरा घंटा","सूरज ढलने से ठीक पहले की नरम रोशनी में कुछ भी।"],["गाँव के दोस्त","कुत्तों की तस्वीरें, उनकी आँखों की ऊँचाई पर बैठकर।"],["परछाइयाँ","किसी चीज़ की दिलचस्प परछाई, असली चीज़ से ज़्यादा।"],["अक्स","पानी में किसी चीज़ का प्रतिबिंब: तालाब, बाल्टी, हैंडपंप के पास का पानी।"],["एक रंग","पूरे हफ़्ते सिर्फ़ पीले रंग की चीज़ें।"],["हाथ","काम करते हाथ: रसोई, खेत, अपनी कलम।"],["फ़्रेम में फ़्रेम","खिड़की या दरवाज़े के बीच से दिखती दुनिया।"],["बनावट","दीवार, पेड़ की छाल, मिट्टी, कपड़ा: बहुत पास से।"],["पढ़ाई की मेज़","ऊपर से एक सजी हुई तस्वीर (फ़्लैट ले)।"],["धुंध","सर्दियों की धुंधली सुबह।"],["खींचती लकीरें","पगडंडी, खेत की मेड़ या रेल, जो नज़र को अंदर ले जाए।"],["ख़ाली जगह","छोटी-सी चीज़ और बड़ा-सा आसमान।"],["बादलों के मूड","एक ही आसमान, पाँच अलग वक़्त।"],["बारीकी","फूल, पत्ता या कीड़ा, बहुत क़रीब से।"],["बिना चेहरे की कहानी","किसी का चेहरा दिखाए बिना एक कहानी।"],["रात","लालटेन, बल्ब या चाँद की रोशनी।"]];
+const PHOTO_TIPS=["तिहाई का नियम: कैमरे में ग्रिड चालू करो और ख़ास चीज़ को लकीरों के मिलने वाली जगह पर रखो।","सुनहरा घंटा: सूरज उगने के बाद और डूबने से पहले का घंटा सबसे नरम, सुंदर रोशनी देता है।","स्क्रीन पर उस चीज़ को टैप करो जिस पर फ़ोकस चाहिए, फिर उँगली ऊपर-नीचे सरकाकर रोशनी कम-ज़्यादा करो।","लेंस पोंछ लो। दुपट्टे का कोना भी चलेगा, आधा धुंधलापन वहीं से आता है।","डिजिटल ज़ूम तस्वीर तोड़ देता है। ज़ूम की जगह दो क़दम आगे चल लो।","कुत्तों और बच्चों के लिए नीचे बैठो, उनकी आँखों की ऊँचाई पर, और बर्स्ट मोड चलाओ।","रोशनी तुम्हारे पीछे या बगल से हो तो चीज़ें खिलती हैं। सीधी धूप में आँखें सिकुड़ती हैं।","फ़्रेम में जितनी कम चीज़ें, बात उतनी साफ़।","किसी इंसान की तस्वीर लेने से पहले उससे पूछ लेना। अच्छी तस्वीर भरोसे से आती है।"];
+const PALETTES=[["हल्दी और नील","#f0b429","#2d3c91"],["गुलाबी और मेहँदी","#f4a6b8","#5b7d3a"],["सफ़ेद चिकनकारी और चाँदी","#fbfbf5","#b8bcc6"],["मैरून और सुनहरा","#7a1f2b","#d4a537"],["आसमानी और मोती","#9ec9e8","#efe7dc"],["काला और लाल बॉर्डर","#1b1b1b","#c8202f"],["पीच और ज़ैतूनी","#f6c1a1","#6d7344"],["लैवेंडर और क्रीम","#b9a7d9","#f6efe1"]];
+const BOOK_SEEDS=[["बाणभट्ट की आत्मकथा","हज़ारी प्रसाद द्विवेदी","लेखक बलिया के ही थे"],["गोदान","प्रेमचंद",""],["निर्मला","प्रेमचंद",""],["गुनाहों का देवता","धर्मवीर भारती",""],["सूरज का सातवाँ घोड़ा","धर्मवीर भारती",""],["मैला आँचल","फणीश्वरनाथ रेणु",""],["आधा गाँव","राही मासूम रज़ा","पड़ोसी ज़िले ग़ाज़ीपुर का गाँव"],["राग दरबारी","श्रीलाल शुक्ल",""],["आपका बंटी","मन्नू भंडारी",""],["चित्रलेखा","भगवतीचरण वर्मा",""],["रश्मिरथी","रामधारी सिंह दिनकर",""],["मधुशाला","हरिवंशराय बच्चन",""],["काशी का अस्सी","काशीनाथ सिंह","बनारस की ज़बान"],["रेत समाधि","गीतांजलि श्री",""],["तमस","भीष्म साहनी",""],["उसने कहा था","चंद्रधर शर्मा गुलेरी","एक छोटी कहानी"]];
+const SONG_SEEDS=[["होठों से छू लो तुम","जगजीत सिंह","ग़ज़ल"],["चुपके चुपके रात दिन","ग़ुलाम अली","ग़ज़ल"],["रंजिश ही सही","मेहदी हसन","ग़ज़ल"],["आज जाने की ज़िद न करो","फ़रीदा ख़ानम","ग़ज़ल"],["तुम्हें दिल्लगी भूल जानी पड़ेगी","नुसरत फ़तेह अली ख़ान","क़व्वाली"],["भर दो झोली मेरी","साबरी ब्रदर्स","क़व्वाली"],["कुन फ़या कुन","ए. आर. रहमान, जावेद अली","क़व्वाली"],["कसूर","प्रतीक कुहाड़","इंडी"],["बारिशें","अनुव जैन","इंडी"],["चू लो","द लोकल ट्रेन","इंडी"],["आफ़रीन आफ़रीन","राहत फ़तेह अली ख़ान, मोमिना मुस्तहसन","पाकिस्तानी"],["पसूरी","अली सेठी, शे गिल","पाकिस्तानी"],["तू झूम","आबिदा परवीन, नसीबो लाल","पाकिस्तानी"],["आदत","आतिफ़ असलम","पाकिस्तानी"],["राग यमन, बाँसुरी","हरिप्रसाद चौरसिया","पढ़ाई वाले"]];
+const WATCH_SEEDS=[["पंचायत","सीरीज़","फुलेरा गाँव, ज़िला बलिया। अपना ही इलाक़ा!"],["गुल्लक","सीरीज़",""],["कोटा फ़ैक्ट्री","सीरीज़","तैयारी के दिनों की कहानी"],["हमसफ़र","सीरीज़","पाकिस्तानी ड्रामा"],["ज़िंदगी गुलज़ार है","सीरीज़","पाकिस्तानी ड्रामा"],["धूप की दीवार","सीरीज़",""],["लापता लेडीज़","फ़िल्म",""],["मसान","फ़िल्म","बनारस के घाट"],["12th फ़ेल","फ़िल्म",""],["लुटेरा","फ़िल्म",""],["पीकू","फ़िल्म",""],["तमाशा","फ़िल्म",""]];
+const NCERT={
+Physics:{11:["Units and Measurements","Motion in a Straight Line","Motion in a Plane","Laws of Motion","Work, Energy and Power","System of Particles and Rotational Motion","Gravitation","Mechanical Properties of Solids","Mechanical Properties of Fluids","Thermal Properties of Matter","Thermodynamics","Kinetic Theory","Oscillations","Waves"],12:["Electric Charges and Fields","Electrostatic Potential and Capacitance","Current Electricity","Moving Charges and Magnetism","Magnetism and Matter","Electromagnetic Induction","Alternating Current","Electromagnetic Waves","Ray Optics and Optical Instruments","Wave Optics","Dual Nature of Radiation and Matter","Atoms","Nuclei","Semiconductor Electronics"]},
+Chemistry:{11:["Some Basic Concepts of Chemistry","Structure of Atom","Classification of Elements and Periodicity","Chemical Bonding and Molecular Structure","Thermodynamics","Equilibrium","Redox Reactions","Organic Chemistry: Basic Principles and Techniques","Hydrocarbons"],12:["Solutions","Electrochemistry","Chemical Kinetics","The d- and f-Block Elements","Coordination Compounds","Haloalkanes and Haloarenes","Alcohols, Phenols and Ethers","Aldehydes, Ketones and Carboxylic Acids","Amines","Biomolecules","p-Block Elements (NEET)"]},
+Biology:{11:["The Living World","Biological Classification","Plant Kingdom","Animal Kingdom","Morphology of Flowering Plants","Anatomy of Flowering Plants","Structural Organisation in Animals","Cell: The Unit of Life","Biomolecules","Cell Cycle and Cell Division","Photosynthesis in Higher Plants","Respiration in Plants","Plant Growth and Development","Breathing and Exchange of Gases","Body Fluids and Circulation","Excretory Products and their Elimination","Locomotion and Movement","Neural Control and Coordination","Chemical Coordination and Integration"],12:["Sexual Reproduction in Flowering Plants","Human Reproduction","Reproductive Health","Principles of Inheritance and Variation","Molecular Basis of Inheritance","Evolution","Human Health and Disease","Microbes in Human Welfare","Biotechnology: Principles and Processes","Biotechnology and its Applications","Organisms and Populations","Ecosystem","Biodiversity and Conservation"]}};
+const SUBJ_HI={Physics:"भौतिकी",Chemistry:"रसायन",Biology:"जीव विज्ञान"};
+const SHORT={Physics:"फ़िज़िक्स",Chemistry:"केमिस्ट्री",Biology:"बायो",'बोर्ड':"बोर्ड"};
+const LV=["शुरू नहीं","पढ़ लिया","रिवीज़न 1","रिवीज़न 2","रिवीज़न 3"];
+const MOODS=[["khili","खिली-खिली","#f0b429"],["josh","जोश में","#ff8a5c"],["theek","ठीक-ठाक","#8fa0e8"],["thaki","थकी हुई","#b3a6cf"],["udaas","उदास","#6c8fc7"],["bechain","बेचैन","#d98bb3"]];
+const MOOD_LINE={khili:"वाह! इस ख़ुशी को डायरी में ज़रूर लिखना, किसी दिन पढ़कर और अच्छा लगेगा।",josh:"इसी जोश में आज का सबसे मुश्किल अध्याय निपटा दो।",theek:"ठीक-ठाक दिन भी अच्छे दिनों की नींव होते हैं।",thaki:"थकान है तो बीस मिनट की झपकी या एक ग़ज़ल। फिर कोई हल्का विषय उठाना।",udaas:"उदासी भी आती-जाती है। चाहो तो एक लिफ़ाफ़ा खोलो, या किसी अपने से बात कर लो।",bechain:"चलो, एक मिनट साथ में साँसें गिनते हैं।"};
+const ICON={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/>',pen:'<path d="M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10z"/><path d="M14 7l3 3"/>',palette:'<path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-2 0-.6-.3-1-.6-1.4-.3-.4-.5-.8-.5-1.3 0-1 .9-1.8 2-1.8H17a4 4 0 0 0 4-4c0-4.2-4-7.5-9-7.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',heart:'<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z"/>',music:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',film:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4"/>',paw:'<circle cx="7" cy="9" r="1.8"/><circle cx="11" cy="6" r="1.8"/><circle cx="15" cy="6.5" r="1.8"/><circle cx="18" cy="10" r="1.8"/><path d="M12 12c-3 0-5.5 3.5-5.5 5.5 0 1.5 1.3 2 2.5 2 1 0 2-.6 3-.6s2 .6 3 .6c1.2 0 2.5-.5 2.5-2C17.5 15.5 15 12 12 12z"/>',leaf:'<path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19l7-7"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',quote:'<path d="M7 7h4v4c0 3-1.5 5-4 6M14 7h4v4c0 3-1.5 5-4 6"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="4"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',bookmark:'<path d="M6 3h12v18l-6-4-6 4z"/>'};
+
+/* ============ छोटे औज़ार ============ */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const pad=n=>String(n).padStart(2,'0');
+const dkey=(d=new Date())=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>dkey();
+const parseD=k=>{const[y,m,d]=String(k).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const shift=(k,n)=>{const d=parseD(k);d.setDate(d.getDate()+n);return dkey(d)};
+const hiDate=(k,o={day:'numeric',month:'long',year:'numeric'})=>{try{return parseD(k).toLocaleDateString('hi-IN',o)}catch(e){return k}};
+const daysTo=k=>Math.round((parseD(k)-parseD(today()))/864e5);
+const doy=()=>{const n=new Date();return Math.floor((n-new Date(n.getFullYear(),0,0))/864e5)};
+const weekIx=()=>Math.floor((parseD(today())-new Date(2026,0,5))/(7*864e5));
+const fmtMin=m=>{m=Math.round(m||0);const h=Math.floor(m/60),r=m%60;return h?`${h} घं ${r} मि`:`${r} मि`};
+const ic=(n,s=24)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]||''}</svg>`;
+const toastEl=$('#toast');let tt;
+const toast=m=>{toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),2200)};
+const sure=el=>{if(el.dataset.sure)return true;el.dataset.sure=1;el.dataset.old=el.textContent;el.textContent='पक्का? फिर से दबाओ';setTimeout(()=>{if(el.isConnected){delete el.dataset.sure;el.textContent=el.dataset.old}},3500);return false};
+const hash=s=>{let h=5381;for(const c of s)h=((h<<5)+h+c.charCodeAt(0))|0;return 'h'+(h>>>0).toString(36)};
+
+function face(m,s=34){
+  const M=MOODS.find(x=>x[0]===m)||MOODS[2],k=M[0];
+  let eyes='<circle cx="12.5" cy="14.5" r="2" fill="#1c2150"/><circle cx="23.5" cy="14.5" r="2" fill="#1c2150"/>',mouth;
+  if(k==='khili')mouth='<path d="M11 21q7 7 14 0" stroke="#1c2150" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+  else if(k==='josh')mouth='<path d="M10 20q8 11 16 0z" fill="#1c2150"/>';
+  else if(k==='theek')mouth='<path d="M12 23h12" stroke="#1c2150" stroke-width="2.2" stroke-linecap="round"/>';
+  else if(k==='thaki'){eyes='<path d="M10 15q2.5 2 5 0M21 15q2.5 2 5 0" stroke="#1c2150" stroke-width="2" fill="none" stroke-linecap="round"/>';mouth='<path d="M14 24h8" stroke="#1c2150" stroke-width="2.2" stroke-linecap="round"/>'}
+  else if(k==='udaas')mouth='<path d="M11 26q7-6 14 0" stroke="#1c2150" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+  else mouth='<path d="M11 24q2.3-2.5 4.6 0t4.6 0 4.6 0" stroke="#1c2150" stroke-width="2.1" fill="none" stroke-linecap="round"/>';
+  return `<svg viewBox="0 0 36 36" width="${s}" height="${s}" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="${M[2]}"/>${eyes}${mouth}</svg>`;
+}
+
+/* ============ भंडार: IndexedDB, न मिले तो याददाश्त ============ */
+let db=null;const mem={kv:{},img:{}},imgCache={};
+const idbOpen=()=>new Promise(res=>{try{const r=indexedDB.open('roshnai',1);r.onupgradeneeded=()=>{r.result.createObjectStore('kv');r.result.createObjectStore('img')};r.onsuccess=()=>{db=r.result;res()};r.onerror=()=>res();setTimeout(res,2500)}catch(e){res()}});
+const iget=(st,k)=>new Promise(res=>{if(!db)return res(mem[st][k]);try{const q=db.transaction(st).objectStore(st).get(k);q.onsuccess=()=>res(q.result??mem[st][k]);q.onerror=()=>res(mem[st][k])}catch(e){res(mem[st][k])}});
+const iput=(st,k,v)=>new Promise(res=>{mem[st][k]=v;if(!db)return res();try{const t=db.transaction(st,'readwrite');t.objectStore(st).put(v,k);t.oncomplete=()=>res();t.onerror=()=>res()}catch(e){res()}});
+const idel=(st,k)=>{delete mem[st][k];if(st==='img')delete imgCache[k];if(db)try{db.transaction(st,'readwrite').objectStore(st).delete(k)}catch(e){}};
+const putImg=async d=>{const id='i'+uid();imgCache[id]=d;await iput('img',id,d);return id};
+const getImg=async id=>imgCache[id]||(imgCache[id]=await iget('img',id));
+function hydrate(root=document){$$('img[data-img]',root).forEach(async im=>{if(im.dataset.done)return;im.dataset.done=1;const d=await getImg(im.dataset.img);if(d)im.src=d})}
+function readImg(file,max=1600,q=.85){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{let w=im.naturalWidth,h=im.naturalHeight;const s=Math.min(1,max/Math.max(w,h));w=Math.round(w*s);h=Math.round(h*s);const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);res(c.toDataURL('image/jpeg',q))};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
+
+const DEF=()=>({v:1,name:'ख़ुशी',board:'2027-02-05',neet:'2027-05-02',neetTent:true,goal:6,welcomed:false,
+entries:[],draft:null,ch:{},pyq:{},custom:[],study:{},subjMin:{},tests:[],todo:{},water:{},grat:{},mood:{},sleep:{},
+books:[],songs:SONG_SEEDS.map(s=>({id:uid(),t:s[0],a:s[1],type:s[2],fav:false})),watch:[],dogs:[],met:{},photos:[],doodles:[],style:[],wish:[],worries:[],
+dreams:[{id:uid(),t:'डॉक्टर ख़ुशी बनना',done:false}],lines:[],opened:{},pin:'',hint:''});
+let S=DEF(),stT;
+const save=()=>{clearTimeout(stT);stT=setTimeout(()=>iput('kv','state',JSON.stringify(S)),250)};
+const saveNow=()=>iput('kv','state',JSON.stringify(S));
+
+/* ============ ढाँचा और रास्ते ============ */
+const MAIN=['aaj','diary','padhai','rang','kona'];
+const SUB={kitaab:1,sangeet:1,filmein:1,dost:1,mann:1,chitthi:1,sapne:1,panktiyan:1,setting:1};
+const UI={pad:'adhyay',subj:'Biology',rang:'photo',kit:'reading',sng:'सब',flm:'देखनी है',dq:''};
+let cur='aaj',unlocked=false;
+$$('#bar a').forEach(a=>{a.querySelector('.ni').innerHTML=ic({aaj:'sun',diary:'book',padhai:'pen',rang:'palette',kona:'heart'}[a.dataset.n])});
+const V={},AFTER={},ACT={},CHG={},INP={};
+
+function route(){
+  let h=location.hash.slice(1)||'aaj';
+  if(h==='likho'){h='diary';PENDNEW=true;try{history.replaceState(null,'','#diary')}catch(e){}}
+  if(h==='focus'){h='padhai';UI.pad='focus';try{history.replaceState(null,'','#padhai')}catch(e){}}
+  if(!V[h])h='aaj';
+  leaving();if($('#sheetRoot').firstChild)closeSheet();cur=h;
+  $$('#bar a').forEach(a=>a.classList.toggle('on',a.dataset.n===(SUB[h]?'kona':h)));
+  render(true);checkNew();
+}
+let PENDNEW=false;
+function checkNew(){if(PENDNEW&&cur==='diary'&&(!S.pin||unlocked)){PENDNEW=false;openEditor(null)}}
+function render(top){const y=scrollY;$('#view').innerHTML=V[cur]();hydrate($('#view'));AFTER[cur]?.();if(top)scrollTo(0,0);else scrollTo(0,y);paintPill()}
+function leaving(){stopBreath();if(DC){try{DCSAVE=DC.c.toDataURL('image/png')}catch(e){}DC=null}}
+addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(el&&ACT[el.dataset.act]){if(el.dataset.act!=='bg')e.preventDefault();ACT[el.dataset.act](el,e)}});
+document.addEventListener('change',e=>{const el=e.target.closest('[data-ch]');if(el&&CHG[el.dataset.ch])CHG[el.dataset.ch](el,e)});
+document.addEventListener('input',e=>{const el=e.target.closest('[data-in]');if(el&&INP[el.dataset.in])INP[el.dataset.in](el,e)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sheetRoot').firstChild)closeSheet();if(e.key==='Enter'&&e.target.dataset.enter){e.preventDefault();ACT[e.target.dataset.enter]?.(e.target,e)}});
+
+function sheet(html,full){$('#sheetRoot').innerHTML=`<div class="sheet ${full?'full':''}" data-act="bg"><div class="pane" role="dialog" aria-modal="true">${html}</div></div>`;hydrate($('#sheetRoot'));document.body.style.overflow='hidden'}
+function closeSheet(){$('#sheetRoot').innerHTML='';document.body.style.overflow='';stopBreath()}
+ACT.closeSheet=()=>closeSheet();
+ACT.bg=(el,e)=>{if(e.target===el&&!el.classList.contains('full'))closeSheet()};
+const head=(t,right='')=>`<div class="pane-h"><button class="x" data-act="closeSheet" aria-label="बंद करो">×</button><h2>${t}</h2>${right}</div>`;
+
+/* ============ आज ============ */
+function banner(h){
+  // दृश्य को स्क्रीन की चौड़ाई के हिसाब से फैलाते हैं, ताकि लैपटॉप पर ज़ूम न हो
+  const HH=Math.max(230,Math.min(innerHeight*.44,300)),W=Math.min(1600,Math.max(400,Math.round(220*innerWidth/HH)));
+  const P=h>=5&&h<10?{a:'#8db6e6',b:'#fbd9bb',sun:'#fff0b8',sx:80,sy:100,fg:'#1c2150'}
+   :h>=10&&h<16?{a:'#3c6cc2',b:'#bfe0f5',sun:'#fff6cf',sx:130,sy:54,fg:'#fff'}
+   :h>=16&&h<19?{a:'#2d3c91',m:'#e2667a',b:'#f6b35a',sun:'#ffd36b',sx:W-100,sy:104,fg:'#fff'}
+   :{a:'#0d1031',b:'#333a7c',sun:'#f4f1dc',sx:W-88,sy:46,fg:'#fff',night:1};
+  const N=P.night,n=k=>Math.round(k*W/400);
+  const stars=N?Array.from({length:n(26)},(_,i)=>`<circle cx="${(i*67+13)%W}" cy="${(i*29)%90+6}" r="${i%3?0.9:1.6}" fill="#fff" opacity=".85"/>`).join(''):'';
+  const wave=(y0,q,step,ys)=>{let d=`M0 ${y0}Q${step/2} ${q} ${step} ${ys[0]}`;for(let x=step*2,k=1;x<W+step;x+=step,k++)d+=`T${x} ${ys[k%ys.length]}`;return d};
+  const hills=wave(128,112,60,[124,118,126,116,124,114,122])+`V142H0Z`;
+  const f1=wave(168,156,200,[166,162])+`V220H0Z`,f2=wave(188,176,240,[186,182])+`V220H0Z`;
+  let rip='';for(let o=0;o<W;o+=400)rip+=`M${o+40} 150h26M${o+120} 158h40M${o+210} 148h22M${o+270} 160h34M${o+330} 152h20`;
+  const fl=N?'#56562c':'#e7b51f',gr=N?'#334023':'#5f8a2e',dot=N?'#8a8340':'#ffd84a',tr=N?'#1d311f':'#3e6b2a',tr2=N?'#22381f':'#4b7d31',dog=N?'#7a6652':'#c98b4f';
+  const tx=W-60,dx=W-100;
+  return {fg:P.fg,svg:`<svg viewBox="0 0 ${W} 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.a}"/>${P.m?`<stop offset=".6" stop-color="${P.m}"/>`:''}<stop offset="1" stop-color="${P.b}"/></linearGradient></defs>
+<rect width="${W}" height="220" fill="url(#sk)"/>${stars}
+<circle cx="${P.sx}" cy="${P.sy}" r="${N?15:24}" fill="${P.sun}"/>${N?`<circle cx="${P.sx+7}" cy="${P.sy-5}" r="13" fill="${P.a}"/>`:''}
+<path d="${hills}" fill="#2a2450" opacity=".45"/>
+<rect y="138" width="${W}" height="34" fill="${P.b}" opacity=".9"/>
+<path d="${rip}" stroke="#fff" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round"/>
+<path d="${f1}" fill="${fl}"/>
+<g fill="${dot}">${Array.from({length:n(44)},(_,i)=>`<circle cx="${(i*37)%W}" cy="${170+(i*13)%14}" r="2.2"/>`).join('')}</g>
+<path d="${f2}" fill="${gr}"/>
+<rect x="${tx-4}" y="118" width="8" height="70" rx="3" fill="#4a3426"/>
+<circle cx="${tx}" cy="110" r="30" fill="${tr}"/><circle cx="${tx-22}" cy="124" r="18" fill="${tr2}"/><circle cx="${tx+23}" cy="122" r="20" fill="${tr2}"/>
+<g fill="${dog}"><ellipse cx="${dx}" cy="183" rx="17" ry="7.5"/><circle cx="${dx-16}" cy="179" r="7"/><path d="M${dx-21} 174l-2-8 7 5z"/></g>
+<path d="M${dx+16} 182q9-1 10-8" stroke="${dog}" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>`};
+}
+const cd=(label,d,date,tent)=>`<div class="cd"><b>${d>0?d:d===0?'आज':'✓'}</b><span>${d>0?'दिन बाक़ी':d===0?'है, शुभकामनाएँ!':'हो गई'}</span><em>${label}</em><small>${hiDate(date,{day:'numeric',month:'short',year:'numeric'})}${tent?' · अनुमानित':''}</small></div>`;
+function streak(){const set=new Set(S.entries.map(e=>e.date));let k=today();if(!set.has(k))k=shift(k,-1);let n=0;while(set.has(k)){n++;k=shift(k,-1)}return n}
+function weekMin(){let s=0;for(let i=0;i<7;i++)s+=S.study[shift(today(),-i)]||0;return s}
+V.aaj=()=>{
+  const t=today(),h=new Date().getHours(),B=banner(h);
+  const greet=h<4?'अभी तक जगी हो':h<12?'सुप्रभात':h<17?'नमस्ते':h<21?'शुभ संध्या':'शुभ रात्रि';
+  const qi=doy()%QUOTES.length,q=QUOTES[qi],saved=S.lines.some(l=>l.q===qi);
+  const todo=S.todo[t]||[],mins=S.study[t]||0,goal=S.goal*60,w=S.water[t]||0,g=S.grat[t]||['','',''],st=streak(),m=S.mood[t];
+  const dp=DOODLES[doy()%DOODLES.length],ch=CHALLENGES[weekIx()%CHALLENGES.length];
+  return `<section class="hero">${B.svg}<div class="hero-t" style="color:${B.fg}"><p class="place">धतुरीटोला, बलिया</p><h1>${greet}, ${esc(S.name)}</h1><p>${hiDate(t,{weekday:'long',day:'numeric',month:'long'})}</p></div></section>
+<div class="wrap">
+<div class="count">${cd('बोर्ड परीक्षा',daysTo(S.board),S.board,false)}${cd('NEET UG',daysTo(S.neet),S.neet,S.neetTent)}</div>
+${installCard(false)}
+<article class="card sher"><p class="soft" style="color:inherit;opacity:.8">आज की पंक्ति</p><p class="sher-t">${esc(q[0])}</p><p class="by">${esc(q[1])}</p><button class="save" data-act="saveLine" data-q="${qi}" aria-label="${saved?'सहेजी हुई':'पंक्ति सहेजो'}" title="पंक्तियों में सहेजो">${saved?ic('heart').replace('fill="none"','fill="currentColor"'):ic('heart')}</button></article>
+<article class="card"><h2>आज मन कैसा है?</h2><div class="moods">${MOODS.map(x=>`<button class="mood ${m===x[0]?'on':''}" data-act="mood" data-m="${x[0]}">${face(x[0],38)}<span>${x[1]}</span></button>`).join('')}</div>
+${m?`<p class="soft" style="margin-top:10px">${MOOD_LINE[m]}</p>${m==='udaas'?'<a class="btn ghost sm" href="#chitthi">लिफ़ाफ़े देखो</a>':m==='bechain'?'<a class="btn ghost sm" href="#mann">साँसों वाला कोना</a>':''}`:''}</article>
+<article class="card"><h2>आज की पढ़ाई</h2><div class="row" style="justify-content:space-between"><b style="flex:none">${fmtMin(mins)}</b><span class="soft" style="flex:none">लक्ष्य ${S.goal} घंटे</span></div><div class="pb" style="margin:8px 0 12px"><i style="width:${Math.min(100,mins/goal*100)}%"></i></div>
+<div class="row"><button class="btn" data-act="goFocus">फ़ोकस टाइमर शुरू करो</button></div></article>
+<article class="card"><h2>आज के काम</h2><div id="todo">${todo.map((x,i)=>`<div class="chk ${x.d?'done':''}"><input type="checkbox" ${x.d?'checked':''} data-ch="todoT" data-i="${i}" aria-label="पूरा हुआ"><span class="t">${esc(x.t)}</span><button class="xs" data-act="todoDel" data-i="${i}" aria-label="हटाओ">×</button></div>`).join('')}</div>
+<div class="row" style="margin-top:6px"><input id="todoIn" placeholder="जैसे: Biomolecules के 40 सवाल" data-enter="todoAdd"><button class="btn sm" data-act="todoAdd">जोड़ो</button></div></article>
+<div class="quick">
+<a class="qk" href="#diary" style="background:#2d3c91"><b>डायरी लिखो</b><span>${S.entries.some(e=>e.date===t)?'आज का पन्ना लिख लिया':'आज का पन्ना अभी ख़ाली है'}${st?` · ${st} दिन लगातार`:''}</span></a>
+<a class="qk" href="#rang" data-act="goRang" data-r="doodle" style="background:#c2416a"><b>आज का डूडल</b><span>${esc(dp)}</span></a>
+<a class="qk" href="#rang" data-act="goRang" data-r="photo" style="background:#7a4bb0"><b>हफ़्ते की तस्वीर</b><span>${esc(ch[0])}: ${esc(ch[1])}</span></a>
+<a class="qk" href="#chitthi" style="background:#f0b429;color:#1c2150"><b>बंद लिफ़ाफ़े</b><span>${LETTERS.length-Object.keys(S.opened).length} अभी बंद हैं</span></a>
+</div>
+${S.dogs.length?`<article class="card"><h2>आज किस दोस्त से मिली?</h2><div class="dogs-q">${S.dogs.map(d=>{const on=(S.met[t]||[]).includes(d.id);return `<button class="dq ${on?'on':''}" data-act="metToggle" data-id="${d.id}"><span class="av">${d.img?`<img data-img="${d.img}" alt="">`:ic('paw',28)}</span>${esc(d.name)}</button>`}).join('')}</div></article>`:''}
+<article class="card"><h2>पानी</h2><div class="cups">${Array.from({length:8},(_,i)=>`<button data-act="water" data-n="${i+1}" aria-label="${i+1} गिलास"><svg viewBox="0 0 32 40" width="34" height="42"><path d="M5 4h22l-3 32H8z" fill="none" stroke="currentColor" stroke-width="2"/>${i<w?'<path d="M7.6 14h16.8l-2.1 21H9.8z" fill="currentColor" opacity=".55"/>':''}</svg></button>`).join('')}</div><p class="soft">${w} / 8 गिलास</p></article>
+<article class="card gr"><h2>आज की तीन अच्छी बातें</h2>${[0,1,2].map(i=>`<input value="${esc(g[i])}" placeholder="${['आज किस बात के लिए शुक्रगुज़ार हो?','किसने अच्छा महसूस कराया?','ख़ुद ने क्या अच्छा किया?'][i]}" data-in="grat" data-i="${i}" id="gr${i}">`).join('')}</article>
+<p class="foot">रोशनाई · created by raahi</p>
+</div>`};
+ACT.saveLine=el=>{const qi=+el.dataset.q;const ix=S.lines.findIndex(l=>l.q===qi);if(ix>-1){S.lines.splice(ix,1);toast('पंक्ति हटा दी')}else{S.lines.push({id:uid(),q:qi,t:QUOTES[qi][0],a:QUOTES[qi][1],at:today()});toast('पंक्तियों में सहेज ली')}save();render()};
+ACT.mood=el=>{const t=today();S.mood[t]=S.mood[t]===el.dataset.m?undefined:el.dataset.m;save();render()};
+ACT.goFocus=()=>{UI.pad='focus';location.hash='padhai';if(cur==='padhai')render(true)};
+ACT.goRang=el=>{UI.rang=el.dataset.r;location.hash='rang';if(cur==='rang')render(true)};
+ACT.todoAdd=()=>{const i=$('#todoIn'),v=i.value.trim();if(!v)return;const t=today();(S.todo[t]=S.todo[t]||[]).push({t:v,d:false});save();render();$('#todoIn')?.focus()};
+CHG.todoT=el=>{const t=today();S.todo[t][+el.dataset.i].d=el.checked;save();el.closest('.chk').classList.toggle('done',el.checked);if(el.checked)toast('शाबाश!')};
+ACT.todoDel=el=>{S.todo[today()].splice(+el.dataset.i,1);save();render()};
+ACT.water=el=>{const t=today(),n=+el.dataset.n;S.water[t]=(S.water[t]===n?n-1:n);save();render()};
+INP.grat=el=>{const t=today();S.grat[t]=S.grat[t]||['','',''];S.grat[t][+el.dataset.i]=el.value;save()};
+ACT.metToggle=el=>{const t=today(),a=S.met[t]=S.met[t]||[],id=el.dataset.id,i=a.indexOf(id);if(i>-1)a.splice(i,1);else{a.push(id);toast('दोस्ती ज़िंदाबाद!')}save();render()};
+
+/* ============ डायरी ============ */
+function lockView(){return `<div class="wrap lock"><div style="color:var(--ind)">${ic('lock',56)}</div><h1 style="margin-top:10px">डायरी बंद है</h1><p class="soft">अपना PIN डालो</p><input type="password" inputmode="numeric" maxlength="8" id="pinIn" autocomplete="off" data-enter="unlock" aria-label="डायरी PIN"><button class="btn" data-act="unlock" style="width:100%">खोलो</button><p><button class="btn ghost sm" data-act="showHint" style="margin-top:12px">PIN भूल गई?</button></p><p class="soft" id="hintP"></p></div>`}
+ACT.unlock=()=>{const v=$('#pinIn').value;if(hash('roshnai'+v)===S.pin){unlocked=true;render(true);checkNew()}else{toast('PIN सही नहीं है');$('#pinIn').value=''}};
+ACT.showHint=()=>{$('#hintP').textContent=S.hint?'इशारा: '+S.hint:'कोई इशारा नहीं रखा था। सेटिंग वाले घर के बड़े से पूछो।'};
+function calHTML(){const t=today(),d=parseD(t),y=d.getFullYear(),mo=d.getMonth(),first=new Date(y,mo,1).getDay(),n=new Date(y,mo+1,0).getDate(),set=new Set(S.entries.map(e=>e.date));
+  let c=['र','सो','मं','बु','गु','शु','श'].map(x=>`<div class="h">${x}</div>`).join('')+'<div></div>'.repeat(first);
+  for(let i=1;i<=n;i++){const k=`${y}-${pad(mo+1)}-${pad(i)}`;c+=`<div class="d ${set.has(k)?'w':''} ${k===t?'t':''}">${i}</div>`}
+  return `<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0;flex:none">${d.toLocaleDateString('hi-IN',{month:'long',year:'numeric'})}</h2><span class="tag" style="flex:none">${streak()} दिन लगातार</span></div><div class="cal">${c}</div></div>`}
+V.diary=()=>{
+  if(S.pin&&!unlocked)return lockView();
+  const list=[...S.entries].sort((a,b)=>b.date.localeCompare(a.date)||(b.at||0)-(a.at||0));let lastM='',out='';
+  for(const e of list){const mk=e.date.slice(0,7);if(mk!==lastM){lastM=mk;out+=`<p class="mh">${parseD(e.date).toLocaleDateString('hi-IN',{month:'long',year:'numeric'})}</p>`}
+    out+=`<button class="entry" data-act="viewEntry" data-id="${e.id}" data-s="${esc((e.title+' '+e.text).toLowerCase())}"><div class="ed"><b>${parseD(e.date).getDate()}</b><span>${parseD(e.date).toLocaleDateString('hi-IN',{weekday:'short'})}</span></div><div class="eb"><h3>${esc(e.title||'बिना शीर्षक')}</h3><p>${esc(e.text.slice(0,160))}</p></div>${e.imgs?.[0]?`<img class="eth" data-img="${e.imgs[0]}" alt="">`:e.mood?face(e.mood,30):''}</button>`}
+  return `<div class="wrap"><header class="ph"><h1>डायरी</h1><button class="btn gul" data-act="newEntry">${S.draft?'अधूरा पन्ना':'नया पन्ना'}</button></header>
+${calHTML()}
+<input type="search" id="dq" placeholder="पुराने पन्नों में खोजो" value="${esc(UI.dq)}" data-in="dq" aria-label="खोजो">
+<div id="elist">${out||`<div class="empty"><p style="font-family:var(--hf);font-size:22px;color:var(--ink)">पहला पन्ना तुम्हारा इंतज़ार कर रहा है।</p><p>जो मन में है, वही लिखो। यहाँ कोई नंबर नहीं कटते।</p></div>`}</div></div>`};
+AFTER.diary=()=>{if(UI.dq)INP.dq($('#dq')||{value:UI.dq})};
+INP.dq=el=>{UI.dq=el.value;const q=el.value.trim().toLowerCase();$$('#elist .entry').forEach(b=>b.style.display=!q||b.dataset.s.includes(q)?'':'none')};
+let ED=null;
+function edHTML(){const e=ED;return `${head(e.id?'पन्ना बदलो':'नया पन्ना','<button class="btn" data-act="saveEntry">सहेजो</button>')}
+<div class="row"><input type="date" id="edDate" value="${e.date}" data-in="ed" data-f="date" aria-label="तारीख़"><select id="edPaper" data-ch="edPaper" aria-label="काग़ज़">${[['line','लाइन वाला काग़ज़'],['sada','सादा काग़ज़'],['purana','पुराना काग़ज़']].map(p=>`<option value="${p[0]}" ${e.paper===p[0]?'selected':''}>${p[1]}</option>`).join('')}</select></div>
+<div class="moods sm" style="margin:10px 0">${MOODS.map(x=>`<button class="mood ${e.mood===x[0]?'on':''}" data-act="edMood" data-m="${x[0]}">${face(x[0],24)}${x[1]}</button>`).join('')}</div>
+<input id="edTitle" placeholder="आज का शीर्षक" value="${esc(e.title)}" data-in="ed" data-f="title">
+<div class="paper ${e.paper} ${e.hand?'hand':''}" id="edBox"><textarea id="edText" placeholder="${esc(e.ph||'प्यारी डायरी,')}" data-in="ed" data-f="text" aria-label="डायरी का पन्ना">${esc(e.text)}</textarea></div>
+<div class="tools"><button class="btn ghost sm" data-act="edPrompt">क्या लिखूँ?</button><label class="btn ghost sm">तस्वीर जोड़ो<input type="file" accept="image/*" multiple hidden data-ch="edImg"></label><button class="btn ghost sm" data-act="edDoodle">डूडल जोड़ो</button><button class="btn ghost sm" data-act="edHand">${e.hand?'छपे अक्षर':'हाथ की लिखावट'}</button></div>
+<div class="thumbs" id="edThumbs">${e.imgs.map((id,i)=>`<div class="th"><img data-img="${id}" alt=""><button data-act="edRm" data-i="${i}" aria-label="हटाओ">×</button></div>`).join('')}</div>
+${e.id?`<p style="margin-top:20px"><button class="btn ghost danger sm" data-act="delEntry">ये पन्ना हटाओ</button></p>`:''}`}
+function openEditor(id){ED=id?JSON.parse(JSON.stringify(S.entries.find(x=>x.id===id))):(S.draft||{id:null,date:today(),mood:S.mood[today()]||'',title:'',text:'',imgs:[],paper:'line',hand:true});ED.imgs=ED.imgs||[];sheet(edHTML(),true)}
+const edKeep=()=>{if(!ED.id){S.draft=ED;save()}};
+const edRe=()=>{const p=$('.pane');const y=p?.scrollTop;$('.pane').innerHTML=edHTML();hydrate($('.pane'));if(p)p.scrollTop=y};
+ACT.newEntry=()=>openEditor(null);
+INP.ed=el=>{ED[el.dataset.f]=el.value;edKeep()};
+CHG.edPaper=el=>{ED.paper=el.value;$('#edBox').className=`paper ${ED.paper} ${ED.hand?'hand':''}`;edKeep()};
+ACT.edMood=el=>{ED.mood=ED.mood===el.dataset.m?'':el.dataset.m;$$('.moods.sm .mood').forEach(b=>b.classList.toggle('on',b.dataset.m===ED.mood));edKeep()};
+ACT.edHand=el=>{ED.hand=!ED.hand;$('#edBox').classList.toggle('hand',ED.hand);el.textContent=ED.hand?'छपे अक्षर':'हाथ की लिखावट';edKeep()};
+ACT.edPrompt=()=>{ED.ph=PROMPTS[Math.floor(Math.random()*PROMPTS.length)];const ta=$('#edText');ta.placeholder=ED.ph;if(!ta.value){ta.focus()}else{ta.value+=`\n\n${ED.ph}\n`;ED.text=ta.value;edKeep()}toast(ED.ph)};
+CHG.edImg=async el=>{for(const f of el.files){try{ED.imgs.push(await putImg(await readImg(f,1600,.85)))}catch(e){toast('ये तस्वीर नहीं खुली')}}edKeep();edRe()};
+ACT.edRm=el=>{ED.imgs.splice(+el.dataset.i,1);edKeep();edRe()};
+ACT.edDoodle=()=>{if(!S.doodles.length){toast('पहले रंग वाले हिस्से में एक डूडल बनाकर सहेजो');return}
+  const box=document.createElement('div');box.className='card';box.innerHTML=`<p class="soft">कौन-सा डूडल जोड़ें?</p><div class="gal">${S.doodles.slice().reverse().map(d=>`<button data-act="edPick" data-img="${d.img}" aria-label="डूडल"><img data-img="${d.img}" alt=""></button>`).join('')}</div>`;$('#edThumbs').after(box);hydrate(box);box.scrollIntoView({behavior:'smooth',block:'center'})};
+ACT.edPick=el=>{ED.imgs.push(el.dataset.img);edKeep();edRe()};
+ACT.saveEntry=()=>{ED.title=$('#edTitle').value.trim();ED.text=$('#edText').value;ED.date=$('#edDate').value||today();
+  if(!ED.title&&!ED.text.trim()&&!ED.imgs.length){toast('कुछ तो लिखो, एक लाइन ही सही');return}
+  delete ED.ph;if(ED.id){const i=S.entries.findIndex(x=>x.id===ED.id);S.entries[i]=ED}else{ED.id=uid();ED.at=Date.now();S.entries.push(ED);S.draft=null}
+  if(ED.mood&&ED.date===today())S.mood[today()]=ED.mood;
+  saveNow();closeSheet();render();toast(streak()>1?`सहेज लिया। ${streak()} दिन लगातार!`:'पन्ना सहेज लिया')};
+ACT.delEntry=el=>{if(!sure(el))return;S.entries=S.entries.filter(x=>x.id!==ED.id);save();closeSheet();render();toast('पन्ना हटा दिया')};
+ACT.viewEntry=el=>{const e=S.entries.find(x=>x.id===el.dataset.id);if(!e)return;
+  sheet(`${head(esc(hiDate(e.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'})),`<button class="btn sm" data-act="editEntry" data-id="${e.id}">बदलो</button>`)}
+  <div class="row" style="gap:10px;align-items:center;justify-content:flex-start">${e.mood?face(e.mood,34):''}<h2 style="flex:1;font-size:26px">${esc(e.title||'बिना शीर्षक')}</h2></div>
+  <div class="paper ${e.paper||'line'} ${e.hand?'hand':''}"><div class="txt">${esc(e.text)}</div></div>
+  <div class="vimgs">${(e.imgs||[]).map(id=>`<img data-img="${id}" alt="">`).join('')}</div>`,true)};
+ACT.editEntry=el=>openEditor(el.dataset.id);
+
+/* ============ पढ़ाई ============ */
+const subjPct=s=>{let tot=0,n=0;for(const c of[11,12])NCERT[s][c].forEach((_,i)=>{tot+=S.ch[`${s[0]}${c}-${i}`]||0;n+=4});return Math.round(tot/n*100)};
+const chRow=(k,name,num)=>{const l=S.ch[k]||0;return `<div class="ch"><span class="nm">${num?num+'. ':''}${esc(name)}<small>${LV[l]}</small></span><button class="pyq ${S.pyq[k]?'on':''}" data-act="pyq" data-k="${k}" aria-pressed="${!!S.pyq[k]}">PYQ</button><button class="pips" data-act="lvl" data-k="${k}" aria-label="${LV[l]}, बदलने के लिए दबाओ">${[1,2,3,4].map(j=>`<i class="${l>=j?'f':''}"></i>`).join('')}</button></div>`};
+let T={dur:25*60,left:25*60,run:false,end:0,subj:'Biology',startedLeft:25*60};
+function ringSVG(){const p=T.left/T.dur,C=2*Math.PI*88;return `<svg class="ring" viewBox="0 0 200 200" id="ring"><circle cx="100" cy="100" r="88" fill="none" stroke="var(--line)" stroke-width="12"/><circle id="ringArc" cx="100" cy="100" r="88" fill="none" stroke="var(--gul)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}" transform="rotate(-90 100 100)"/><text x="100" y="112" class="tbig" id="tText">${pad(Math.floor(T.left/60))}:${pad(T.left%60)}</text><text x="100" y="140" text-anchor="middle" font-size="13" fill="var(--mute)">${T.subj==='Biology'||T.subj==='Physics'||T.subj==='Chemistry'?SUBJ_HI[T.subj]:esc(T.subj)}</text></svg>`}
+V.padhai=()=>{
+  const seg=[['adhyay','अध्याय'],['focus','फ़ोकस'],['test','टेस्ट'],['hisaab','हिसाब']].map(s=>`<button class="${UI.pad===s[0]?'on':''}" data-act="pad" data-v="${s[0]}">${s[1]}</button>`).join('');
+  let body='';
+  if(UI.pad==='adhyay'){
+    const sub=['Physics','Chemistry','Biology','बोर्ड'].map(s=>`<button class="${UI.subj===s?'on':''}" data-act="subj" data-v="${s}">${SUBJ_HI[s]||'बोर्ड के बाक़ी'}</button>`).join('');
+    body=`<div class="card"><h2>कहाँ तक पहुँचीं</h2>${['Physics','Chemistry','Biology'].map(s=>`<div class="sbar"><span>${SUBJ_HI[s]}</span><div class="pb"><i style="width:${subjPct(s)}%"></i></div><b>${subjPct(s)}%</b></div>`).join('')}<p class="soft">हर अध्याय के गोले दबाते जाओ: पढ़ लिया, फिर रिवीज़न 1, 2, 3। PYQ मतलब पिछले सालों के सवाल हो गए।</p></div><div class="seg">${sub}</div>`;
+    if(UI.subj==='बोर्ड'){body+=`<div class="card"><h2>हिंदी, अंग्रेज़ी और बाक़ी</h2><p class="soft">बोर्ड के जो पाठ NCERT सूची में नहीं हैं, यहाँ जोड़ लो।</p><div class="row"><select id="cSub" aria-label="विषय"><option>हिंदी</option><option>English</option><option>प्रैक्टिकल</option><option>अन्य</option></select><input id="cName" placeholder="पाठ या अध्याय का नाम" data-enter="cAdd"><button class="btn sm" data-act="cAdd">जोड़ो</button></div>
+      ${S.custom.length?S.custom.map(c=>`<div style="display:flex;align-items:center;gap:4px">${chRow('c-'+c.id,c.name+' · '+c.subj)}<button class="xs" data-act="cDel" data-id="${c.id}" aria-label="हटाओ">×</button></div>`).join(''):'<p class="empty">अभी कुछ नहीं जोड़ा</p>'}</div>`}
+    else for(const c of[11,12])body+=`<div class="card"><h2>कक्षा ${c}</h2>${NCERT[UI.subj][c].map((n,i)=>chRow(`${UI.subj[0]}${c}-${i}`,n,i+1)).join('')}</div>`;
+  }
+  else if(UI.pad==='focus'){
+    const presets=[[25,'25 मिनट'],[50,'50 मिनट'],[90,'90 मिनट']];
+    body=`<div class="card" style="text-align:center"><h2>एक बैठक, एक विषय</h2>${ringSVG()}
+<div class="seg" style="justify-content:center">${['Physics','Chemistry','Biology','बोर्ड'].map(s=>`<button class="${T.subj===s?'on':''}" data-act="tSubj" data-v="${s}">${SUBJ_HI[s]||'बोर्ड'}</button>`).join('')}</div>
+<div class="seg" style="justify-content:center">${presets.map(p=>`<button class="${T.dur===p[0]*60?'on':''}" data-act="tDur" data-v="${p[0]}" ${T.run?'disabled':''}>${p[1]}</button>`).join('')}</div>
+<div class="row" style="justify-content:center;margin-top:10px"><button class="btn gul" data-act="tGo" id="tGo">${T.run?'रुको':T.left<T.dur?'आगे बढ़ो':'शुरू करो'}</button>${T.left<T.dur?'<button class="btn ghost" data-act="tCredit">जितना पढ़ा, जोड़ दो</button>':''}</div>
+<p class="soft" style="margin-top:12px">फ़ोन उलटा रख दो। टाइमर ख़त्म होते ही मिनट अपने आप जुड़ जाएँगे।</p></div>
+<div class="card"><h2>आज: ${fmtMin(S.study[today()]||0)}</h2><p class="soft">कोचिंग या बिना टाइमर के पढ़ा? हाथ से जोड़ लो।</p><div class="row"><input type="number" id="manMin" min="1" max="600" placeholder="मिनट" inputmode="numeric"><button class="btn sm" data-act="manAdd">जोड़ो</button></div></div>`;
+  }
+  else if(UI.pad==='test'){
+    const ts=[...S.tests].sort((a,b)=>a.date.localeCompare(b.date));const best=ts.reduce((m,t)=>Math.max(m,t.total),0);
+    body=`<div class="card"><h2>मॉक टेस्ट जोड़ो</h2><div class="row"><input id="tName" placeholder="टेस्ट का नाम"><input type="date" id="tDate" value="${today()}" aria-label="तारीख़"></div>
+<div class="row" style="margin-top:8px"><input type="number" id="tP" placeholder="Physics /180" inputmode="numeric"><input type="number" id="tC" placeholder="Chem /180" inputmode="numeric"><input type="number" id="tB" placeholder="Bio /360" inputmode="numeric"></div>
+<p style="margin-top:10px"><button class="btn" data-act="testAdd">सहेजो</button></p></div>
+<div class="card"><h2>${ts.length?`सबसे अच्छा: ${best}/720`:'नंबरों की लकीर'}</h2><svg id="tchart" role="img" aria-label="टेस्ट के नंबरों का ग्राफ़"></svg>${ts.length<2?'<p class="soft">दो टेस्ट जुड़ते ही यहाँ ग्राफ़ बनेगा।</p>':''}</div>
+<div class="card">${ts.length?ts.slice().reverse().map(t=>`<div class="tl"><span><b>${esc(t.name||'टेस्ट')}</b><br><span class="soft">${hiDate(t.date,{day:'numeric',month:'short'})} · P ${t.p} · C ${t.c} · B ${t.b}</span></span><span style="flex:none"><b style="font-size:20px;color:var(--gul)">${t.total}</b><button class="xs" data-act="testDel" data-id="${t.id}" aria-label="हटाओ">×</button></span></div>`).join(''):'<p class="empty">अभी कोई टेस्ट नहीं</p>'}</div>`;
+  }
+  else{
+    const days=Array.from({length:7},(_,i)=>shift(today(),i-6)),mx=Math.max(S.goal*60,...days.map(d=>S.study[d]||0));
+    const wk=weekMin(),wgoal=S.goal*60*6,sm=['Physics','Chemistry','Biology','बोर्ड'],smx=Math.max(1,...sm.map(s=>S.subjMin[s]||0));
+    body=`<div class="card"><h2>पिछले सात दिन</h2><div class="bars">${days.map(d=>{const v=S.study[d]||0;return `<div class="b"><span>${parseD(d).toLocaleDateString('hi-IN',{weekday:'short'})}</span><div><i class="${v>=S.goal*60?'g':''}" style="width:${v/mx*100}%"></i></div><span>${fmtMin(v)}</span></div>`}).join('')}</div>
+<p class="soft">हरी पट्टी मतलब उस दिन लक्ष्य पूरा। इस हफ़्ते कुल ${fmtMin(wk)}।</p></div>
+<div class="card"><h2>इस हफ़्ते का इनाम</h2>${wk>=wgoal?'<p>इनाम खुल गया! एक फ़िल्म या दो एपिसोड पक्के, बिना किसी अपराध-बोध के।</p><a class="btn ghost sm" href="#filmein">क्या देखूँ?</a>':`<div class="pb"><i style="width:${wk/wgoal*100}%"></i></div><p class="soft">इनाम तक ${fmtMin(wgoal-wk)} और। (हफ़्ते में ${S.goal*6} घंटे)</p>`}</div>
+<div class="card"><h2>विषय के हिसाब से</h2><div class="bars">${sm.map(s=>`<div class="b"><span>${SHORT[s]}</span><div><i style="width:${(S.subjMin[s]||0)/smx*100}%"></i></div><span>${fmtMin(S.subjMin[s]||0)}</span></div>`).join('')}</div></div>
+<div class="card"><h2>रोज़ का लक्ष्य</h2><div class="row"><input type="number" id="goalIn" value="${S.goal}" min="1" max="14" inputmode="numeric" aria-label="घंटे"><button class="btn sm" data-act="goalSet">रखो</button></div></div>`;
+  }
+  return `<div class="wrap"><header class="ph"><h1>पढ़ाई</h1></header><div class="seg">${seg}</div>${body}</div>`};
+AFTER.padhai=()=>{if(UI.pad==='test')drawChart()};
+ACT.pad=el=>{UI.pad=el.dataset.v;render()};
+ACT.subj=el=>{UI.subj=el.dataset.v;render()};
+ACT.lvl=el=>{const k=el.dataset.k;S.ch[k]=((S.ch[k]||0)+1)%5;save();if(S.ch[k]===4)toast('तीन बार दोहराया। पक्का हो गया!');render()};
+ACT.pyq=el=>{const k=el.dataset.k;S.pyq[k]=!S.pyq[k];save();render()};
+ACT.cAdd=()=>{const n=$('#cName').value.trim();if(!n)return;S.custom.push({id:uid(),subj:$('#cSub').value,name:n});save();render()};
+ACT.cDel=el=>{if(!sure(el))return;S.custom=S.custom.filter(c=>c.id!==el.dataset.id);save();render()};
+ACT.tSubj=el=>{T.subj=el.dataset.v;render()};
+ACT.tDur=el=>{T.dur=T.left=T.startedLeft=+el.dataset.v*60;render()};
+let actx=null;
+function beep(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach((d,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=[660,784,988][i];g.gain.setValueAtTime(.0001,actx.currentTime+d);g.gain.exponentialRampToValueAtTime(.25,actx.currentTime+d+.03);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+d+.6);o.connect(g).connect(actx.destination);o.start(actx.currentTime+d);o.stop(actx.currentTime+d+.65)})}catch(e){}}
+ACT.tGo=()=>{try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume?.()}catch(e){}
+  if(T.run){T.run=false;T.left=Math.max(0,Math.round((T.end-Date.now())/1000))}else{if(T.left<=0)T.left=T.dur;T.run=true;T.end=Date.now()+T.left*1000}render()};
+function credit(min){if(min<1)return;const t=today();S.study[t]=(S.study[t]||0)+min;S.subjMin[T.subj]=(S.subjMin[T.subj]||0)+min;save()}
+ACT.tCredit=()=>{if(T.run)T.left=Math.max(0,Math.round((T.end-Date.now())/1000));const m=Math.round((T.dur-T.left)/60);T.run=false;T.left=T.dur;if(m>=1){credit(m);toast(`${m} मिनट जुड़ गए`)}else toast('एक मिनट से कम था');render()};
+ACT.manAdd=()=>{const m=Math.round(+$('#manMin').value);if(!(m>0&&m<=900)){toast('सही मिनट लिखो');return}credit(m);toast(`${m} मिनट जुड़ गए`);render()};
+function tickT(){if(!T.run)return;T.left=Math.max(0,Math.round((T.end-Date.now())/1000));
+  if(T.left===0){T.run=false;const m=Math.round(T.dur/60);credit(m);beep();T.left=T.dur;toast(`बैठक पूरी! ${m} मिनट जुड़े। अब पाँच मिनट टहल लो।`);if(cur==='padhai'||cur==='aaj')render();paintPill();return}
+  const tx=$('#tText');if(tx){tx.textContent=`${pad(Math.floor(T.left/60))}:${pad(T.left%60)}`;const C=2*Math.PI*88;$('#ringArc').setAttribute('stroke-dashoffset',C*(1-T.left/T.dur))}paintPill()}
+function paintPill(){const p=$('#pill');const show=T.run&&!(cur==='padhai'&&UI.pad==='focus');p.classList.toggle('on',show);if(show)p.textContent=`फ़ोकस ${pad(Math.floor(T.left/60))}:${pad(T.left%60)}`}
+$('#pill').addEventListener('click',()=>{UI.pad='focus';if(cur==='padhai')render(true)});
+setInterval(tickT,1000);
+document.addEventListener('visibilitychange',()=>{tickT();if(document.hidden){clearTimeout(stT);saveNow()}});
+addEventListener('pagehide',()=>{clearTimeout(stT);saveNow()});
+ACT.testAdd=()=>{const p=+$('#tP').value||0,c=+$('#tC').value||0,b=+$('#tB').value||0;if(p>180||c>180||b>360||p<-45||c<-45||b<-90){toast('नंबर सीमा से बाहर हैं');return}if(!$('#tP').value&&!$('#tC').value&&!$('#tB').value){toast('नंबर भरो');return}
+  S.tests.push({id:uid(),name:$('#tName').value.trim(),date:$('#tDate').value||today(),p,c,b,total:p+c+b});save();render();toast('टेस्ट जुड़ गया')};
+ACT.testDel=el=>{if(!sure(el))return;S.tests=S.tests.filter(t=>t.id!==el.dataset.id);save();render()};
+function drawChart(){const sv=$('#tchart');if(!sv)return;const ts=[...S.tests].sort((a,b)=>a.date.localeCompare(b.date));const W=sv.clientWidth||300,H=200,pl=34,pr=12,pt=14,pb=24;
+  if(ts.length<2){sv.style.display='none';return}
+  const x=i=>pl+(W-pl-pr)*(ts.length===1?.5:i/(ts.length-1)),y=v=>pt+(H-pt-pb)*(1-Math.max(0,v)/720);
+  let g=[0,180,360,540,720].map(v=>`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl-6}" y="${y(v)+4}" font-size="11" text-anchor="end" fill="var(--mute)">${v}</text>`).join('');
+  g+=`<polyline fill="none" stroke="var(--gul)" stroke-width="3" stroke-linejoin="round" points="${ts.map((t,i)=>x(i)+','+y(t.total)).join(' ')}"/>`;
+  g+=ts.map((t,i)=>`<circle cx="${x(i)}" cy="${y(t.total)}" r="4.5" fill="var(--gul)"/>`).join('');
+  const L=ts.length-1;g+=`<text x="${x(L)}" y="${y(ts[L].total)-10}" font-size="13" font-weight="700" text-anchor="end" fill="var(--ink)">${ts[L].total}</text>`;
+  sv.setAttribute('viewBox',`0 0 ${W} ${H}`);sv.innerHTML=g}
+const chartRO=new ResizeObserver(()=>{if(cur==='padhai'&&UI.pad==='test')drawChart()});chartRO.observe(document.body);
+ACT.goalSet=()=>{const g=+$('#goalIn').value;if(g>=1&&g<=14){S.goal=g;save();render();toast('लक्ष्य रख दिया')}};
+
+/* ============ रंग: तस्वीरें, डूडल, स्टाइल ============ */
+let DC=null,DCSAVE=null;
+const COLORS=['#1c2150','#d83b57','#f0b429','#557a34','#2d7dd2','#7a4bb0','#c98b4f','#f4a6b8','#111111'];
+V.rang=()=>{
+  const seg=[['photo','तस्वीरें'],['doodle','डूडल'],['style','स्टाइल']].map(s=>`<button class="${UI.rang===s[0]?'on':''}" data-act="rangSeg" data-v="${s[0]}">${s[1]}</button>`).join('');
+  let b='';
+  if(UI.rang==='photo'){const ch=CHALLENGES[weekIx()%CHALLENGES.length];
+    b=`<div class="card" style="background:#7a4bb0;color:#fff;border:0"><p style="opacity:.85;font-size:14px">इस हफ़्ते की चुनौती</p><h2 style="font-size:26px">${esc(ch[0])}</h2><p>${esc(ch[1])}</p><label class="btn" style="background:#fff;color:#7a4bb0;margin-top:8px">${ic('camera',20)} तस्वीर जोड़ो<input type="file" accept="image/*" hidden data-ch="photoAdd"></label></div>
+<div class="card"><h2>मेरी तस्वीरें <span class="soft">(${S.photos.length})</span></h2>${S.photos.length?`<div class="gal">${S.photos.slice().reverse().map(p=>`<button data-act="photoView" data-id="${p.id}" aria-label="${esc(p.cap||'तस्वीर')}"><img data-img="${p.img}" alt="${esc(p.cap)}"></button>`).join('')}</div>`:'<p class="empty">पहली तस्वीर जोड़ो। गाँव, आसमान, दोस्त, कुछ भी।</p>'}</div>
+<div class="card"><details><summary>फ़ोन से अच्छी तस्वीर के गुर</summary><ol class="tips">${PHOTO_TIPS.map(t=>`<li>${t}</li>`).join('')}</ol></details></div>`}
+  else if(UI.rang==='doodle'){
+    b=`<div class="card"><p class="soft">आज का विषय</p><h2>${esc(DOODLES[doy()%DOODLES.length])}</h2>
+<div class="cvwrap"><canvas id="cv" aria-label="डूडल बनाने की जगह"></canvas></div>
+<div class="pal">${COLORS.map((c,i)=>`<button class="sw ${i===0?'on':''}" style="background:${c}" data-act="dColor" data-c="${c}" aria-label="रंग"></button>`).join('')}</div>
+<div class="pal">${[[2,'बारीक'],[5,'मध्यम'],[12,'मोटा']].map((s,i)=>`<button class="sz ${i===1?'on':''}" data-act="dSize" data-s="${s[0]}">${s[1]}</button>`).join('')}<button class="sz" data-act="dErase" id="dEr">रबर</button><button class="sz" data-act="dUndo">वापस</button><button class="sz" data-act="dClear">साफ़</button></div>
+<button class="btn gul" data-act="dSave">डूडल सहेजो</button></div>
+<div class="card"><h2>मेरे डूडल <span class="soft">(${S.doodles.length})</span></h2>${S.doodles.length?`<div class="gal">${S.doodles.slice().reverse().map(d=>`<button data-act="doodleView" data-id="${d.id}" aria-label="डूडल"><img data-img="${d.img}" alt=""></button>`).join('')}</div>`:'<p class="empty">अभी कोई डूडल नहीं</p>'}</div>`}
+  else{
+    b=`<div class="card"><h2>स्टाइल बोर्ड</h2><p class="soft">जो कपड़े, झुमके, रंग या लुक पसंद आएँ, उनकी तस्वीर यहाँ जमा करो।</p><label class="btn" style="margin:6px 0 12px">तस्वीर जोड़ो<input type="file" accept="image/*" hidden data-ch="styleAdd"></label>
+${S.style.length?`<div class="gal">${S.style.slice().reverse().map(p=>`<button data-act="styleView" data-id="${p.id}" aria-label="${esc(p.note||'स्टाइल')}"><img data-img="${p.img}" alt=""></button>`).join('')}</div>`:''}</div>
+<div class="card"><h2>रंगों की जोड़ियाँ</h2><div class="pals">${PALETTES.map(p=>`<div><i><b style="background:${p[1]}"></b><b style="background:${p[2]}"></b></i><span>${p[0]}</span></div>`).join('')}</div></div>
+<div class="card"><h2>ख़्वाहिशों की सूची</h2>${S.wish.map(w=>`<div class="chk ${w.done?'done':''}"><input type="checkbox" ${w.done?'checked':''} data-ch="wishT" data-id="${w.id}" aria-label="मिल गया"><span class="t">${esc(w.t)}</span><button class="xs" data-act="wishDel" data-id="${w.id}" aria-label="हटाओ">×</button></div>`).join('')}
+<div class="row" style="margin-top:6px"><input id="wishIn" placeholder="जैसे: चिकनकारी कुर्ता, नया कैमरा लेंस" data-enter="wishAdd"><button class="btn sm" data-act="wishAdd">जोड़ो</button></div></div>`}
+  return `<div class="wrap"><header class="ph"><h1>रंग</h1></header><div class="seg">${seg}</div>${b}</div>`};
+AFTER.rang=()=>{if(UI.rang==='doodle')mountCanvas()};
+ACT.rangSeg=el=>{leaving();UI.rang=el.dataset.v;render()};
+async function addPic(el,kind){const f=el.files[0];if(!f)return;let d;try{d=await readImg(f,kind==='photos'?2000:1400,kind==='photos'?.9:.85)}catch(e){toast('ये तस्वीर नहीं खुली');return}
+  const ch=CHALLENGES[weekIx()%CHALLENGES.length];
+  sheet(`${head(kind==='photos'?'नई तस्वीर':'स्टाइल बोर्ड में')}<img class="bigimg" src="${d}" alt=""><label class="f" for="pcap">${kind==='photos'?'इसके बारे में दो शब्द':'नोट'}</label><input id="pcap" placeholder="${kind==='photos'?'जैसे: शाम की धूप में मोती':'जैसे: शादी में ऐसा पहनूँगी'}">
+  ${kind==='photos'?`<label class="f" for="pplace">कहाँ</label><input id="pplace" placeholder="जैसे: गंगा किनारे"><label class="chk"><input type="checkbox" id="pch" checked> इस हफ़्ते की चुनौती "${esc(ch[0])}" के लिए</label>`:''}
+  <p style="margin-top:12px"><button class="btn gul" data-act="picSave" data-k="${kind}">सहेजो</button></p>`);PENDING=d}
+let PENDING=null;
+CHG.photoAdd=el=>addPic(el,'photos');CHG.styleAdd=el=>addPic(el,'style');
+ACT.picSave=async el=>{if(!PENDING)return;const img=await putImg(PENDING);PENDING=null;const k=el.dataset.k;
+  if(k==='photos')S.photos.push({id:uid(),img,cap:$('#pcap').value.trim(),place:$('#pplace').value.trim(),ch:$('#pch').checked?CHALLENGES[weekIx()%CHALLENGES.length][0]:'',date:today()});
+  else S.style.push({id:uid(),img,note:$('#pcap').value.trim(),date:today()});
+  save();closeSheet();render();toast(k==='photos'?'क्या ख़ूब तस्वीर है!':'बोर्ड पर लग गई')};
+function picView(list,id,title){const p=S[list].find(x=>x.id===id);if(!p)return;
+  sheet(`${head(title)}<img class="bigimg" data-img="${p.img}" alt=""><p style="margin-top:10px;font-family:var(--hf);font-size:20px">${esc(p.cap||p.note||'')}</p><p class="soft">${hiDate(p.date)}${p.place?' · '+esc(p.place):''}${p.ch?' · चुनौती: '+esc(p.ch):''}</p><p style="margin-top:14px"><button class="btn ghost danger sm" data-act="picDel" data-l="${list}" data-id="${id}">हटाओ</button></p>`)}
+ACT.photoView=el=>picView('photos',el.dataset.id,'तस्वीर');ACT.styleView=el=>picView('style',el.dataset.id,'स्टाइल');ACT.doodleView=el=>picView('doodles',el.dataset.id,'डूडल');
+ACT.picDel=el=>{if(!sure(el))return;const l=el.dataset.l,p=S[l].find(x=>x.id===el.dataset.id);S[l]=S[l].filter(x=>x.id!==el.dataset.id);
+  const used=S.entries.some(e=>(e.imgs||[]).includes(p.img))||(S.draft?.imgs||[]).includes(p.img);if(!used)idel('img',p.img);save();closeSheet();render()};
+const PAPER='#fffdf7';
+function mountCanvas(){const c=$('#cv');if(!c)return;const w=c.parentElement.clientWidth,h=Math.min(Math.round(w*.9),560),r=window.devicePixelRatio||1;
+  c.width=Math.round(w*r);c.height=Math.round(h*r);c.style.height=h+'px';const x=c.getContext('2d');x.scale(r,r);x.fillStyle=PAPER;x.fillRect(0,0,w,h);x.lineCap='round';x.lineJoin='round';
+  DC={c,x,w,h,color:COLORS[0],size:5,erase:false,stack:[],down:false,last:null};
+  if(DCSAVE){const im=new Image();im.onload=()=>x.drawImage(im,0,0,w,h);im.src=DCSAVE;DCSAVE=null}
+  const pt=e=>{const b=c.getBoundingClientRect();return{x:e.clientX-b.left,y:e.clientY-b.top}};
+  c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);pushU();DC.down=true;DC.last=pt(e);stroke(DC.last,{x:DC.last.x+.01,y:DC.last.y})};
+  c.onpointermove=e=>{if(!DC.down)return;const p=pt(e);stroke(DC.last,p);DC.last=p};
+  c.onpointerup=c.onpointercancel=()=>{DC.down=false}}
+function stroke(a,b){const x=DC.x;x.strokeStyle=DC.erase?PAPER:DC.color;x.lineWidth=DC.erase?DC.size*3:DC.size;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}
+function pushU(){try{DC.stack.push(DC.x.getImageData(0,0,DC.c.width,DC.c.height));if(DC.stack.length>15)DC.stack.shift()}catch(e){}}
+ACT.dColor=el=>{if(!DC)return;DC.color=el.dataset.c;DC.erase=false;$('#dEr').classList.remove('on');$$('.sw').forEach(s=>s.classList.toggle('on',s===el))};
+ACT.dSize=el=>{if(!DC)return;DC.size=+el.dataset.s;$$('[data-act=dSize]').forEach(s=>s.classList.toggle('on',s===el))};
+ACT.dErase=el=>{if(!DC)return;DC.erase=!DC.erase;el.classList.toggle('on',DC.erase)};
+ACT.dUndo=()=>{if(!DC||!DC.stack.length)return;DC.x.putImageData(DC.stack.pop(),0,0)};
+ACT.dClear=el=>{if(!DC||!sure(el))return;pushU();DC.x.fillStyle=PAPER;DC.x.fillRect(0,0,DC.w,DC.h)};
+ACT.dSave=async()=>{if(!DC)return;const d=DC.c.toDataURL('image/jpeg',.9);const img=await putImg(d);S.doodles.push({id:uid(),img,date:today(),prompt:DOODLES[doy()%DOODLES.length]});save();DC.stack=[];DC.x.fillStyle=PAPER;DC.x.fillRect(0,0,DC.w,DC.h);toast('डूडल सहेज लिया');DCSAVE=null;render();};
+ACT.wishAdd=()=>{const v=$('#wishIn').value.trim();if(!v)return;S.wish.push({id:uid(),t:v,done:false});save();render()};
+CHG.wishT=el=>{const w=S.wish.find(x=>x.id===el.dataset.id);w.done=el.checked;save();el.closest('.chk').classList.toggle('done',el.checked)};
+ACT.wishDel=el=>{S.wish=S.wish.filter(x=>x.id!==el.dataset.id);save();render()};
+
+/* ============ कोना ============ */
+const TILES=[['kitaab','किताबें','पढ़ रही, पढ़नी है, पढ़ ली','book','#2d3c91'],['sangeet','संगीत','ग़ज़ल, क़व्वाली, इंडी','music','#d83b57'],['filmein','फ़िल्में, सीरीज़','देखने की सूची और इनाम','film','#7a4bb0'],['dost','मेरे दोस्त','गाँव के प्यारे कुत्ते','paw','#b9783f'],['mann','मन','साँसें, चिंता की पोटली, नींद','leaf','#557a34'],['chitthi','बंद लिफ़ाफ़े','जब ज़रूरत हो, तब खोलना','mail','#d99a12'],['sapne','सपने','डॉक्टर ख़ुशी, और बाक़ी सब','star','#e2667a'],['panktiyan','पंक्तियाँ','जो दिल को छू गईं','quote','#3b6f8f'],['setting','सेटिंग','नाम, तारीख़ें, PIN, बैकअप','gear','#6a6687']];
+V.kona=()=>`<div class="wrap"><header class="ph"><h1>मेरा कोना</h1></header><p class="soft">पढ़ाई के बाहर की ख़ुशी। किताबें, गाने, दोस्त, और वो सब जो सिर्फ़ तुम्हारा है।</p><div class="tiles">${TILES.map(t=>`<a class="tile" href="#${t[0]}"><span class="ic" style="background:${t[4]}">${ic(t[3],22)}</span><span><b>${t[1]}</b><br><span>${t[2]}</span></span></a>`).join('')}</div><p class="foot">रोशनाई · created by raahi</p></div>`;
+const back=`<a class="back" href="#kona">‹ कोना</a>`;
+const stars=(n,act,id)=>`<span class="stars" role="group" aria-label="रेटिंग">${[1,2,3,4,5].map(i=>`<button class="${i<=n?'on':''}" data-act="${act}" data-id="${id}" data-n="${i}" aria-label="${i} सितारे">★</button>`).join('')}</span>`;
+
+V.kitaab=()=>{const st=[['reading','पढ़ रही'],['want','पढ़नी है'],['done','पढ़ ली']];const list=S.books.filter(b=>b.st===UI.kit);const have=new Set(S.books.map(b=>b.t));
+  return `<div class="wrap">${back}<header class="ph" style="padding-top:4px"><h1>किताबें</h1></header>
+<div class="card"><div class="row"><input id="bT" placeholder="किताब का नाम"><input id="bA" placeholder="लेखक"></div><div class="row" style="margin-top:8px"><select id="bS" aria-label="स्थिति">${st.map(s=>`<option value="${s[0]}" ${UI.kit===s[0]?'selected':''}>${s[1]}</option>`).join('')}</select><button class="btn" data-act="bookAdd">जोड़ो</button></div></div>
+<div class="seg">${st.map(s=>`<button class="${UI.kit===s[0]?'on':''}" data-act="kitSeg" data-v="${s[0]}">${s[1]} (${S.books.filter(b=>b.st===s[0]).length})</button>`).join('')}</div>
+${list.length?list.map(b=>`<div class="item"><div class="row" style="justify-content:space-between;align-items:flex-start"><div style="flex:1 1 60%"><h3>${esc(b.t)}</h3><p class="meta">${esc(b.a)}</p></div><select data-ch="bookSt" data-id="${b.id}" style="flex:0 0 120px;min-height:38px;padding:4px 8px" aria-label="स्थिति">${st.map(s=>`<option value="${s[0]}" ${b.st===s[0]?'selected':''}>${s[1]}</option>`).join('')}</select></div>
+${b.st==='done'?stars(b.r||0,'bookR',b.id):''}
+${(b.lines||[]).map((l,i)=>`<div class="ln">${esc(l)}<button class="xs" data-act="bLineDel" data-id="${b.id}" data-i="${i}" aria-label="हटाओ" style="height:24px">×</button></div>`).join('')}
+<div class="row" style="margin-top:6px"><input id="bl-${b.id}" placeholder="कोई पंक्ति जो पसंद आई" data-enter="bLineAdd" data-id="${b.id}"><button class="btn ghost sm" data-act="bLineAdd" data-id="${b.id}">सहेजो</button></div>
+<p style="margin-top:8px"><button class="btn ghost danger sm" data-act="bookDel" data-id="${b.id}">हटाओ</button></p></div>`).join(''):'<p class="empty">इस ख़ाने में अभी कोई किताब नहीं</p>'}
+<div class="card"><h2>कुछ सुझाव</h2><p class="soft">एक टैप में "पढ़नी है" में जुड़ जाएगी।</p>${BOOK_SEEDS.filter(s=>!have.has(s[0])).map((s,i)=>`<div class="tl"><span><b>${s[0]}</b> <span class="soft">· ${s[1]}${s[2]?' · '+s[2]:''}</span></span><button class="btn ghost sm" data-act="bookSeed" data-t="${esc(s[0])}" data-a="${esc(s[1])}">जोड़ो</button></div>`).join('')}</div></div>`};
+ACT.kitSeg=el=>{UI.kit=el.dataset.v;render()};
+ACT.bookAdd=()=>{const t=$('#bT').value.trim();if(!t){toast('किताब का नाम लिखो');return}const st=$('#bS').value;S.books.push({id:uid(),t,a:$('#bA').value.trim(),st,r:0,lines:[]});UI.kit=st;save();render()};
+ACT.bookSeed=el=>{S.books.push({id:uid(),t:el.dataset.t,a:el.dataset.a,st:'want',r:0,lines:[]});save();render();toast('"पढ़नी है" में जुड़ गई')};
+CHG.bookSt=el=>{const b=S.books.find(x=>x.id===el.dataset.id);b.st=el.value;save();if(el.value==='done')toast('एक और किताब पूरी!');render()};
+ACT.bookR=el=>{S.books.find(x=>x.id===el.dataset.id).r=+el.dataset.n;save();render()};
+ACT.bLineAdd=el=>{const i=$('#bl-'+el.dataset.id),v=i.value.trim();if(!v)return;const b=S.books.find(x=>x.id===el.dataset.id);(b.lines=b.lines||[]).push(v);save();render();toast('पंक्ति सहेज ली')};
+ACT.bLineDel=el=>{S.books.find(x=>x.id===el.dataset.id).lines.splice(+el.dataset.i,1);save();render()};
+ACT.bookDel=el=>{if(!sure(el))return;S.books=S.books.filter(x=>x.id!==el.dataset.id);save();render()};
+
+const TYPES=['ग़ज़ल','क़व्वाली','इंडी','पाकिस्तानी','पढ़ाई वाले'];
+V.sangeet=()=>{const f=UI.sng;const list=S.songs.filter(s=>f==='सब'||(f==='पसंदीदा'?s.fav:s.type===f));
+  return `<div class="wrap">${back}<header class="ph" style="padding-top:4px"><h1>संगीत</h1></header><p class="soft">धीमे गाने, पुरानी ग़ज़लें, और वो सब जो पढ़ते-पढ़ते साथ दे। "सुनो" दबाने पर YouTube खुलेगा।</p>
+<div class="seg">${['सब','पसंदीदा',...TYPES].map(t=>`<button class="${f===t?'on':''}" data-act="sngSeg" data-v="${t}">${t}</button>`).join('')}</div>
+${list.length?list.map(s=>`<div class="item" style="display:flex;align-items:center;gap:8px"><button class="xs" data-act="songFav" data-id="${s.id}" aria-label="पसंदीदा" style="color:${s.fav?'var(--gul)':'var(--mute)'}">${s.fav?ic('heart').replace('fill="none"','fill="currentColor"'):ic('heart')}</button><div style="flex:1"><h3 style="font-size:18px">${esc(s.t)}</h3><p class="meta">${esc(s.a)} · <span class="tag">${esc(s.type)}</span></p></div><a class="btn ghost sm" href="https://www.youtube.com/results?search_query=${encodeURIComponent(s.t+' '+s.a)}" target="_blank" rel="noopener">सुनो</a><button class="xs" data-act="songDel" data-id="${s.id}" aria-label="हटाओ">×</button></div>`).join(''):'<p class="empty">यहाँ अभी कोई गाना नहीं</p>'}
+<div class="card"><h2>नया गाना जोड़ो</h2><div class="row"><input id="sT" placeholder="गाने का नाम"><input id="sA" placeholder="गायक"></div><div class="row" style="margin-top:8px"><select id="sY" aria-label="क़िस्म">${TYPES.map(t=>`<option>${t}</option>`).join('')}</select><button class="btn" data-act="songAdd">जोड़ो</button></div></div></div>`};
+ACT.sngSeg=el=>{UI.sng=el.dataset.v;render()};
+ACT.songAdd=()=>{const t=$('#sT').value.trim();if(!t){toast('गाने का नाम लिखो');return}S.songs.unshift({id:uid(),t,a:$('#sA').value.trim(),type:$('#sY').value,fav:false});save();render();toast('गाना जुड़ गया')};
+ACT.songFav=el=>{const s=S.songs.find(x=>x.id===el.dataset.id);s.fav=!s.fav;save();render()};
+ACT.songDel=el=>{S.songs=S.songs.filter(x=>x.id!==el.dataset.id);save();render()};
+
+V.filmein=()=>{const st=['देखनी है','देख रही','देख ली'];const list=S.watch.filter(w=>w.st===UI.flm);const have=new Set(S.watch.map(w=>w.t));const wk=weekMin(),wg=S.goal*60*6;
+  return `<div class="wrap">${back}<header class="ph" style="padding-top:4px"><h1>फ़िल्में और सीरीज़</h1></header>
+<div class="card" style="background:${wk>=wg?'var(--leaf)':'var(--card)'};color:${wk>=wg?'#fff':'inherit'}"><h2>इस हफ़्ते का इनाम</h2>${wk>=wg?'<p>लक्ष्य पूरा! आज बेझिझक कुछ देखो, तुमने कमाया है।</p>':`<div class="pb"><i style="width:${wk/wg*100}%"></i></div><p class="soft">${fmtMin(wg-wk)} की पढ़ाई और, फिर इनाम खुलेगा।</p>`}</div>
+<div class="card"><div class="row"><input id="wT" placeholder="नाम"><select id="wK" aria-label="क़िस्म" style="flex:0 0 120px"><option>सीरीज़</option><option>फ़िल्म</option></select><button class="btn" data-act="watchAdd">जोड़ो</button></div></div>
+<div class="seg">${st.map(s=>`<button class="${UI.flm===s?'on':''}" data-act="flmSeg" data-v="${s}">${s} (${S.watch.filter(w=>w.st===s).length})</button>`).join('')}</div>
+${list.length?list.map(w=>`<div class="item"><div class="row" style="justify-content:space-between;align-items:flex-start"><div style="flex:1 1 60%"><h3>${esc(w.t)}</h3><p class="meta">${esc(w.k)}${w.n?' · '+esc(w.n):''}</p></div><select data-ch="watchSt" data-id="${w.id}" style="flex:0 0 120px;min-height:38px;padding:4px 8px" aria-label="स्थिति">${st.map(s=>`<option ${w.st===s?'selected':''}>${s}</option>`).join('')}</select></div>${w.st==='देख ली'?stars(w.r||0,'watchR',w.id):''}<p style="margin-top:6px"><button class="btn ghost danger sm" data-act="watchDel" data-id="${w.id}">हटाओ</button></p></div>`).join(''):'<p class="empty">यहाँ अभी कुछ नहीं</p>'}
+<div class="card"><h2>कुछ सुझाव</h2>${WATCH_SEEDS.filter(s=>!have.has(s[0])).map(s=>`<div class="tl"><span><b>${s[0]}</b> <span class="soft">· ${s[1]}${s[2]?' · '+s[2]:''}</span></span><button class="btn ghost sm" data-act="watchSeed" data-t="${esc(s[0])}" data-k="${s[1]}" data-n="${esc(s[2])}">जोड़ो</button></div>`).join('')}</div></div>`};
+ACT.flmSeg=el=>{UI.flm=el.dataset.v;render()};
+ACT.watchAdd=()=>{const t=$('#wT').value.trim();if(!t)return;S.watch.push({id:uid(),t,k:$('#wK').value,n:'',st:'देखनी है',r:0});UI.flm='देखनी है';save();render()};
+ACT.watchSeed=el=>{S.watch.push({id:uid(),t:el.dataset.t,k:el.dataset.k,n:el.dataset.n,st:'देखनी है',r:0});save();render();toast('सूची में जुड़ गई')};
+CHG.watchSt=el=>{S.watch.find(x=>x.id===el.dataset.id).st=el.value;save();render()};
+ACT.watchR=el=>{S.watch.find(x=>x.id===el.dataset.id).r=+el.dataset.n;save();render()};
+ACT.watchDel=el=>{if(!sure(el))return;S.watch=S.watch.filter(x=>x.id!==el.dataset.id);save();render()};
+
+const DOG_TIPS=["चॉकलेट, अंगूर-किशमिश, प्याज़-लहसुन और ज़्यादा मीठी चीज़ें कुत्तों के लिए ज़हर जैसी हैं। सादी रोटी, उबला चावल या उबला अंडा ठीक है।","पकी हुई हड्डियाँ मत देना। वो टूटकर नुकीली हो जाती हैं और गले या पेट में चुभ सकती हैं।","गर्मियों में एक कटोरा साफ़ पानी बाहर रख दो, पूरे मोहल्ले के दोस्त दुआ देंगे।","खाते या सोते हुए कुत्ते को मत छेड़ो। अनजान कुत्ते के पास धीरे जाओ और पहले उसे हाथ सूँघने दो।","अगर कोई कुत्ता काट ले या पंजे से खरोंच लग जाए, चाहे अपना दोस्त ही क्यों न हो: घाव को तुरंत साबुन और बहते पानी से कम से कम 15 मिनट धोओ, और उसी दिन अस्पताल जाकर एंटी-रेबीज़ टीका लगवाओ। घाव छोटा लगे तब भी।"];
+V.dost=()=>{const t=today();const lastMet=id=>{for(let i=0;i<365;i++){const k=shift(t,-i);if((S.met[k]||[]).includes(id))return i}return -1};const cnt=id=>Object.values(S.met).filter(a=>a.includes(id)).length;
+  return `<div class="wrap">${back}<header class="ph" style="padding-top:4px"><h1>मेरे दोस्त</h1><button class="btn" data-act="dogNew">नया दोस्त</button></header><p class="soft">गाँव के वो चार पैर वाले दोस्त जो बिना कुछ कहे सब समझ जाते हैं।</p>
+${S.dogs.length?S.dogs.map(d=>{const lm=lastMet(d.id),on=lm===0;return `<div class="item dog"><span class="av">${d.img?`<img data-img="${d.img}" alt="${esc(d.name)}">`:ic('paw',34)}</span><div style="flex:1"><h3>${esc(d.name)}</h3><p class="meta">${esc(d.desc||'')}${d.where?' · '+esc(d.where):''}</p>${d.likes?`<p style="font-size:15px">पसंद: ${esc(d.likes)}</p>`:''}<p class="meta">${cnt(d.id)} मुलाक़ातें · ${lm===0?'आज मिली':lm>0?lm+' दिन पहले मिली':'अभी तक दर्ज नहीं'}</p>
+<div class="row" style="margin-top:6px;justify-content:flex-start"><button class="btn sm ${on?'':'gul'}" data-act="metToggle" data-id="${d.id}">${on?'आज मिल ली':'आज मिली'}</button><button class="btn ghost sm" data-act="dogEdit" data-id="${d.id}">बदलो</button></div></div></div>`}).join(''):'<div class="empty"><p style="font-family:var(--hf);font-size:21px;color:var(--ink)">अपने पहले दोस्त को यहाँ लाओ।</p><p>नाम, एक तस्वीर, और उसकी कोई ख़ास बात।</p></div>'}
+<div class="card"><h2>दोस्तों का ख़याल</h2><ol class="tips">${DOG_TIPS.map(x=>`<li>${x}</li>`).join('')}</ol></div></div>`};
+let DOGIMG=null;
+function dogForm(d){DOGIMG=d?.img||null;sheet(`${head(d?'दोस्त की जानकारी':'नया दोस्त','<button class="btn" data-act="dogSave" data-id="'+(d?.id||'')+'">सहेजो</button>')}
+<div style="display:flex;gap:14px;align-items:center"><span class="dog"><span class="av" id="dogAv">${d?.img?`<img data-img="${d.img}" alt="">`:ic('paw',34)}</span></span><label class="btn ghost sm">तस्वीर चुनो<input type="file" accept="image/*" hidden data-ch="dogImg"></label></div>
+<label class="f" for="dN">नाम</label><input id="dN" value="${esc(d?.name)}" placeholder="जैसे: मोती, कालू, भूरी">
+<label class="f" for="dD">पहचान</label><input id="dD" value="${esc(d?.desc)}" placeholder="जैसे: भूरा, एक कान खड़ा">
+<label class="f" for="dW">कहाँ मिलता है</label><input id="dW" value="${esc(d?.where)}" placeholder="जैसे: मंदिर के पास">
+<label class="f" for="dL">क्या पसंद है</label><input id="dL" value="${esc(d?.likes)}" placeholder="जैसे: रोटी, कान खुजवाना">
+${d?`<p style="margin-top:18px"><button class="btn ghost danger sm" data-act="dogDel" data-id="${d.id}">हटाओ</button></p>`:''}`)}
+ACT.dogNew=()=>dogForm(null);ACT.dogEdit=el=>dogForm(S.dogs.find(x=>x.id===el.dataset.id));
+CHG.dogImg=async el=>{const f=el.files[0];if(!f)return;try{const d=await readImg(f,900,.85);DOGIMG=await putImg(d);$('#dogAv').innerHTML=`<img src="${d}" alt="">`}catch(e){toast('तस्वीर नहीं खुली')}};
+ACT.dogSave=el=>{const name=$('#dN').value.trim();if(!name){toast('नाम तो लिखो');return}const o={name,desc:$('#dD').value.trim(),where:$('#dW').value.trim(),likes:$('#dL').value.trim(),img:DOGIMG};
+  if(el.dataset.id)Object.assign(S.dogs.find(x=>x.id===el.dataset.id),o);else S.dogs.push({id:uid(),...o});save();closeSheet();render();toast(`${name} अब रोशनाई में है`)};
+ACT.dogDel=el=>{if(!sure(el))return;S.dogs=S.dogs.filter(x=>x.id!==el.dataset.id);save();closeSheet();render()};
+
+let BR=null;
+function stopBreath(){if(BR){clearInterval(BR);BR=null}}
+V.mann=()=>{const t=today();const days=Array.from({length:30},(_,i)=>shift(t,i-29));
+  return `<div class="wrap">${back}<header class="ph" style="padding-top:4px"><h1>मन</h1></header>
+<div class="card" style="text-align:center"><h2>एक मिनट, सिर्फ़ साँसें</h2><p class="soft">चार गिनती अंदर, चार रोको, चार बाहर, चार रोको। घबराहट में ये सबसे सीधा रास्ता है।</p><div class="breath" id="br"></div><p class="bt" id="bt">&nbsp;</p><button class="btn gul" data-act="breath" id="brBtn">शुरू करो</button></div>
+<div class="card"><h2>चिंता की पोटली</h2><p class="soft">जो बात परेशान कर रही है, लिखकर पोटली में बाँध दो। सुलझ जाए तो खोलकर छोड़ देना।</p><textarea id="wIn" rows="2" placeholder="जैसे: Physics के numericals से डर लगता है"></textarea><p style="margin-top:8px"><button class="btn" data-act="worryAdd">पोटली में बाँधो</button></p>
+${S.worries.filter(w=>!w.done).length?`<p class="soft" style="margin-top:12px">पोटली में ${S.worries.filter(w=>!w.done).length} बातें बँधी हैं</p>${S.worries.filter(w=>!w.done).map(w=>`<div class="tl"><span>${esc(w.t)}</span><button class="btn ghost sm" data-act="worryDone" data-id="${w.id}">सुलझ गई</button></div>`).join('')}`:''}
+${S.worries.filter(w=>w.done).length?`<p class="soft" style="margin-top:10px">अब तक ${S.worries.filter(w=>w.done).length} चिंताएँ सुलझ चुकी हैं। देखा, कितनी बीत गईं।</p>`:''}</div>
+<div class="card"><h2>कल रात की नींद</h2><div class="row" style="align-items:center"><input type="range" min="3" max="11" step="0.5" value="${S.sleep[t]||7}" data-in="sleep" id="slp" style="flex:1 1 60%" aria-label="नींद के घंटे"><b id="slpV" style="flex:0 0 70px">${S.sleep[t]||7} घंटे</b></div><p class="soft">तैयारी के दिनों में सात-आठ घंटे की नींद याददाश्त को पक्का करती है। देर रात की पढ़ाई से सुबह की पढ़ाई बेहतर।</p></div>
+<div class="card"><h2>पिछले 30 दिन का मन</h2><div class="dots">${days.map(d=>{const M=MOODS.find(x=>x[0]===S.mood[d]);return `<i title="${hiDate(d,{day:'numeric',month:'short'})}${M?': '+M[1]:''}" style="${M?'background:'+M[2]:''}"></i>`}).join('')}</div><p class="soft" style="margin-top:8px">${MOODS.map(m=>`<span style="white-space:nowrap"><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${m[2]}"></i> ${m[1]}</span>`).join(' &nbsp; ')}</p></div>
+<div class="card"><p>बहुत भारी लगे, नींद न आए या कई दिन तक मन न लगे, तो किसी अपने से ज़रूर बात करना: माँ, पापा, कोई दोस्त, या राही। ये कमज़ोरी नहीं, समझदारी है।</p></div></div>`};
+ACT.breath=el=>{if(BR){stopBreath();$('#br').style.transform='scale(.55)';$('#bt').innerHTML='&nbsp;';el.textContent='शुरू करो';return}
+  const P=[['साँस अंदर',1],['रोको',1],['धीरे बाहर',.55],['रोको',.55]];let i=0,n=0;el.textContent='रुको';
+  const step=()=>{const b=$('#br'),t=$('#bt');if(!b){stopBreath();return}b.style.transform=`scale(${P[i][1]})`;t.textContent=P[i][0];i=(i+1)%4;if(i===0&&++n>=4){setTimeout(()=>{if(BR){stopBreath();t.textContent='बहुत अच्छे। कैसा लग रहा है?';el.textContent='फिर से'}},4000)}};step();BR=setInterval(step,4000)};
+ACT.worryAdd=()=>{const v=$('#wIn').value.trim();if(!v)return;S.worries.push({id:uid(),t:v,date:today(),done:false});save();render();toast('बाँध दी। अब थोड़ी देर इसे भूल जाओ।')};
+ACT.worryDone=el=>{S.worries.find(x=>x.id===el.dataset.id).done=true;save();render();toast('एक बोझ कम!')};
+INP.sleep=el=>{S.sleep[today()]=+el.value;$('#slpV').textContent=el.value+' घंटे';save()};
+
+const envSVG=open=>`<svg viewBox="0 0 58 42" class="sl" aria-hidden="true"><rect x="1" y="1" width="56" height="40" rx="4" fill="${open?'#fff6dd':'#f6e3b4'}" stroke="#c9a24a"/>${open?'<path d="M1 5l28 -4 28 4" fill="none" stroke="#c9a24a"/>':'<path d="M1 3l28 20 28-20" fill="none" stroke="#c9a24a"/><circle cx="29" cy="22" r="6" fill="#d83b57"/>'}</svg>`;
+V.chitthi=()=>`<div class="wrap">${back}<header class="ph" style="padding-top:4px"><h1>बंद लिफ़ाफ़े</h1></header><p class="soft">हर लिफ़ाफ़ा किसी ख़ास पल के लिए है। उसी पल में खोलना, पहले नहीं। (खुले लिफ़ाफ़े भी कभी भी दोबारा पढ़ सकती हो।)</p>
+${LETTERS.map(l=>{const o=S.opened[l[0]];return `<button class="env" data-act="letter" data-k="${l[0]}">${envSVG(o)}<span><b>${l[1]}</b><small>${o?'खोला: '+hiDate(o,{day:'numeric',month:'short',year:'numeric'}):'अभी बंद'}</small></span></button>`}).join('')}</div>`;
+ACT.letter=el=>{const l=LETTERS.find(x=>x[0]===el.dataset.k);if(!S.opened[l[0]]){S.opened[l[0]]=today();save()}sheet(`${head(l[1])}<div class="letter">${esc(l[2])}</div>`);if(cur==='chitthi')render()};
+
+V.sapne=()=>`<div class="wrap">${back}<header class="ph" style="padding-top:4px"><h1>सपने</h1></header><p class="soft">बड़े, छोटे, अजीब, सब। जो पूरा हो, उस पर निशान लगाओ।</p>
+<div class="card">${S.dreams.map(d=>`<div class="chk ${d.done?'done':''}"><input type="checkbox" ${d.done?'checked':''} data-ch="dreamT" data-id="${d.id}" aria-label="पूरा हुआ"><span class="t" style="font-family:var(--hf);font-size:19px">${esc(d.t)}</span><button class="xs" data-act="dreamDel" data-id="${d.id}" aria-label="हटाओ">×</button></div>`).join('')}
+<div class="row" style="margin-top:8px"><input id="drIn" placeholder="जैसे: एक बार पहाड़ों पर सूरज उगते देखना" data-enter="dreamAdd"><button class="btn sm" data-act="dreamAdd">जोड़ो</button></div></div></div>`;
+ACT.dreamAdd=()=>{const v=$('#drIn').value.trim();if(!v)return;S.dreams.push({id:uid(),t:v,done:false});save();render()};
+CHG.dreamT=el=>{S.dreams.find(x=>x.id===el.dataset.id).done=el.checked;save();el.closest('.chk').classList.toggle('done',el.checked);if(el.checked)toast('एक सपना सच!')};
+ACT.dreamDel=el=>{if(!sure(el))return;S.dreams=S.dreams.filter(x=>x.id!==el.dataset.id);save();render()};
+
+V.panktiyan=()=>{const bl=S.books.flatMap(b=>(b.lines||[]).map(l=>({t:l,a:b.t+(b.a?', '+b.a:'')})));
+  return `<div class="wrap">${back}<header class="ph" style="padding-top:4px"><h1>पंक्तियाँ</h1></header><p class="soft">"आज की पंक्ति" पर दिल दबाकर, या किताबों में पसंदीदा पंक्ति लिखकर यहाँ जमा करो।</p>
+${S.lines.length||bl.length?[...S.lines.slice().reverse(),...bl].map(l=>`<div class="item"><div class="ln" style="margin:4px 0">${esc(l.t)}</div><p class="meta">${esc(l.a)}</p></div>`).join(''):'<p class="empty">अभी कोई पंक्ति नहीं सहेजी</p>'}</div>`};
+
+V.setting=()=>`<div class="wrap">${back}<header class="ph" style="padding-top:4px"><h1>सेटिंग</h1></header>
+<div class="card"><h2>मैं</h2><label class="f" for="stN">नाम</label><input id="stN" value="${esc(S.name)}">
+<label class="f" for="stB">बोर्ड परीक्षा शुरू होने की तारीख़</label><input type="date" id="stB" value="${S.board}"><p class="soft">UP बोर्ड इंटरमीडिएट 2027 के पेपर 5 से 24 फ़रवरी तक हैं। तुम्हारे बोर्ड की तारीख़ अलग हो तो बदल लो।</p>
+<label class="f" for="stE">NEET UG की तारीख़</label><input type="date" id="stE" value="${S.neet}"><label class="chk"><input type="checkbox" id="stT" ${S.neetTent?'checked':''}> अभी अनुमानित है (NTA की घोषणा बाक़ी)</label>
+<p style="margin-top:10px"><button class="btn" data-act="setSave">सहेजो</button></p></div>
+<div class="card"><h2>डायरी का ताला</h2>${S.pin?`<p>ताला लगा है। डायरी खोलते वक़्त PIN पूछा जाएगा।</p><p><button class="btn ghost danger sm" data-act="pinOff">ताला हटाओ</button></p>`:`<p class="soft">चार से आठ अंकों का PIN रखो। ये ताला परदे जैसा है, तिजोरी जैसा नहीं, फिर भी झाँकने वालों को रोक देता है।</p><input type="password" inputmode="numeric" maxlength="8" id="pinNew" placeholder="नया PIN" autocomplete="new-password" aria-label="नया PIN"><input id="pinHint" placeholder="भूल जाओ तो कोई इशारा (ख़ुद ही समझ आए)" style="margin-top:8px"><p style="margin-top:8px"><button class="btn" data-act="pinOn">ताला लगाओ</button></p>`}</div>
+<div class="card"><h2>बैकअप</h2><p class="soft">सब कुछ इसी फ़ोन में रहता है, किसी सर्वर पर नहीं। हर महीने एक बैकअप फ़ाइल बनाकर कहीं सँभाल लेना, फ़ोन बदले तो उसी से सब लौट आएगा।</p><div class="row"><button class="btn" data-act="exportAll">बैकअप फ़ाइल बनाओ</button><label class="btn ghost">बैकअप से लौटाओ<input type="file" accept="application/json,.json" hidden data-ch="importAll"></label></div></div>
+${installCard(true)}
+<p class="foot">रोशनाई, ख़ुशी के लिए · created by raahi</p></div>`;
+ACT.setSave=()=>{S.name=$('#stN').value.trim()||'ख़ुशी';S.board=$('#stB').value||S.board;S.neet=$('#stE').value||S.neet;S.neetTent=$('#stT').checked;save();toast('सहेज लिया')};
+ACT.pinOn=()=>{const p=$('#pinNew').value;if(!/^\d{4,8}$/.test(p)){toast('चार से आठ अंक लिखो');return}S.pin=hash('roshnai'+p);S.hint=$('#pinHint').value.trim();unlocked=true;save();render();toast('ताला लग गया')};
+ACT.pinOff=el=>{if(!sure(el))return;S.pin='';S.hint='';save();render();toast('ताला हटा दिया')};
+const imgIds=()=>[...new Set([...S.entries.flatMap(e=>e.imgs||[]),...(S.draft?.imgs||[]),...S.photos.map(p=>p.img),...S.doodles.map(p=>p.img),...S.style.map(p=>p.img),...S.dogs.map(d=>d.img)].filter(Boolean))];
+ACT.exportAll=async()=>{const imgs={};for(const id of imgIds())imgs[id]=await getImg(id);
+  try{const blob=new Blob([JSON.stringify({app:'roshnai',v:1,at:new Date().toISOString(),S,imgs})],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`roshnai-backup-${today()}.json`;document.body.appendChild(a);a.click();a.remove();toast('बैकअप फ़ाइल बन गई')}catch(e){toast('यहाँ फ़ाइल नहीं बन सकी')}};
+CHG.importAll=el=>{const f=el.files[0];if(!f)return;const fr=new FileReader();fr.onload=async()=>{try{const d=JSON.parse(fr.result);if(d.app!=='roshnai')throw 0;for(const[k,v]of Object.entries(d.imgs||{})){imgCache[k]=v;await iput('img',k,v)}S=Object.assign(DEF(),d.S);await saveNow();route();toast('सब लौट आया!')}catch(e){toast('ये रोशनाई की बैकअप फ़ाइल नहीं लगती')}};fr.readAsText(f)};
+
+/* ============ इंस्टॉल: फ़ोन और लैपटॉप ============ */
+let BIP=null;
+const UA=navigator.userAgent;
+const OS=/iphone|ipad|ipod/i.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1)?'ios':/android/i.test(UA)?'android':'desk';
+const BRW=/Edg\//.test(UA)?'edge':/SamsungBrowser/.test(UA)?'samsung':/Firefox|FxiOS/.test(UA)?'firefox':/CriOS|Chrome|CrOS/.test(UA)?'chrome':/Safari/.test(UA)?'safari':'other';
+const inFrame=(()=>{try{return self!==top}catch(e){return true}})();
+const standalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+const APPICON='<svg viewBox="0 0 512 512" width="58" height="58" aria-hidden="true"><rect width="512" height="512" rx="110" fill="#2d3c91"/><path d="M60 400C180 350 330 350 452 395V452H60Z" fill="#f0b429"/><path d="M150 380C190 250 280 150 400 100C380 210 300 310 170 370Z" fill="#fffaee"/><path d="M150 380C230 280 300 190 385 115" stroke="#2d3c91" stroke-width="7" fill="none"/><path d="M372 250C398 290 410 305 410 322A38 38 0 0 1 334 322C334 305 346 290 372 250Z" fill="#d83b57"/></svg>';
+const STEPS={
+ android:['फ़ोन',['Chrome में रोशनाई का लिंक खोलो।','ऊपर दाईं ओर तीन बिंदु ⋮ दबाओ।','"Install app" या "Add to Home screen" चुनो, फिर "Install"।','होम स्क्रीन और ऐप की सूची में रोशनाई आ जाएगी।']],
+ samsung:['फ़ोन (Samsung Internet)',['Samsung Internet में लिंक खोलो।','नीचे मेनू (तीन लकीरें) दबाओ।','"Add page to", फिर "Home screen" चुनो।']],
+ ios:['iPhone / iPad',['Safari में रोशनाई का लिंक खोलो।','नीचे शेयर बटन दबाओ (चौकोर डिब्बा जिससे ऊपर तीर निकलता है)।','सूची में नीचे सरकाकर "Add to Home Screen" चुनो।','ऊपर दाईं ओर "Add" दबाओ।','ध्यान दो: iPhone पर होम स्क्रीन वाली रोशनाई और Safari वाली अपना-अपना डेटा अलग रखती हैं। इंस्टॉल करने के बाद हमेशा होम स्क्रीन वाले आइकन से ही खोलना।']],
+ desk:['लैपटॉप (Windows, Chromebook)',['Chrome या Edge में रोशनाई का लिंक खोलो।','पता लिखने की पट्टी के दाएँ कोने में कंप्यूटर-और-तीर वाला छोटा निशान दबाओ। न दिखे तो ⋮ मेनू (Edge में …) खोलकर "Install" वाला विकल्प चुनो।','"Install" दबाओ। रोशनाई अपनी अलग खिड़की में खुलेगी, और डेस्कटॉप या स्टार्ट मेनू में उसका आइकन बन जाएगा।']],
+ mac:['Mac',['Safari (macOS 14 या नया) में लिंक खोलो।','ऊपर मेनू में File, फिर "Add to Dock" चुनो।','Dock से रोशनाई अलग ऐप की तरह खुलेगी। Chrome में लैपटॉप वाला तरीक़ा भी चलता है।']],
+ firefox:['Firefox',['Firefox में वेबसाइट को ऐप की तरह इंस्टॉल करने का विकल्प नहीं है। यही लिंक Chrome या Edge में खोलो और लैपटॉप वाले क़दम अपनाओ।']]
+};
+const myKey=()=>OS==='ios'?'ios':OS==='android'?(BRW==='samsung'?'samsung':'android'):BRW==='firefox'?'firefox':BRW==='safari'?'mac':'desk';
+function installCard(always){
+  if(standalone())return always?`<div class="card inst">${APPICON}<div><h2>ऐप लगी हुई है</h2><p class="soft">रोशनाई इस डिवाइस पर ऐप की तरह चल रही है, बिना इंटरनेट के भी।</p></div></div>`:'';
+  if(!always&&(S.hideInstall||S.installed))return '';
+  const dev=OS==='desk'?'लैपटॉप':'फ़ोन';
+  return `<div class="card inst">${APPICON}<div style="flex:1"><h2>रोशनाई को ${dev} पर लगाओ</h2><p class="soft">एक बार इंस्टॉल करो, फिर ये बाक़ी ऐप्स की तरह आइकन से खुलेगी, बिना इंटरनेट के भी। फ़ोन और लैपटॉप दोनों पर।</p>
+<div class="row" style="justify-content:flex-start;margin-top:8px">${BIP?'<button class="btn gul" data-act="installNow">इंस्टॉल करो</button>':'<button class="btn gul" data-act="installHelp">कैसे लगाएँ</button>'}${always?(BIP?'<button class="btn ghost sm" data-act="installHelp">दूसरे डिवाइस पर</button>':''):'<button class="btn ghost sm" data-act="installLater">बाद में</button>'}</div></div></div>`}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();BIP=e;if(cur==='aaj'||cur==='setting')render()});
+addEventListener('appinstalled',()=>{BIP=null;S.installed=true;save();toast('रोशनाई इंस्टॉल हो गई!');if(cur==='aaj'||cur==='setting')render()});
+ACT.installNow=async()=>{if(!BIP){ACT.installHelp();return}const e=BIP;BIP=null;try{e.prompt();const r=await e.userChoice;if(r.outcome==='accepted')toast('रोशनाई लग रही है...')}catch(err){ACT.installHelp()}render()};
+ACT.installLater=()=>{S.hideInstall=true;save();render();toast('जब चाहो, सेटिंग में मिल जाएगा')};
+ACT.installHelp=()=>{const k=myKey(),mine=STEPS[k];
+  const ol=a=>`<ol class="steps">${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+  sheet(`${head('रोशनाई कैसे लगाएँ')}
+${inFrame?'<div class="card" style="border-color:var(--haldi)"><p>ये अभी झलक वाली खिड़की में खुली है, यहाँ से इंस्टॉल नहीं होगा। रोशनाई का असली लिंक (GitHub Pages वाला) ब्राउज़र में खोलो, फिर ये क़दम अपनाओ।</p></div>':''}
+<div class="card"><h2>${mine[0]}</h2>${ol(mine[1])}</div>
+${Object.entries(STEPS).filter(([x])=>x!==k&&x!=='samsung'&&x!=='firefox').map(([x,v])=>`<div class="card"><details><summary>${v[0]}</summary>${ol(v[1])}</details></div>`).join('')}
+<p class="soft">एक डिवाइस का डेटा दूसरे पर अपने आप नहीं जाता। फ़ोन से लैपटॉप पर ले जाना हो तो सेटिंग में "बैकअप फ़ाइल बनाओ", फिर दूसरे पर "बैकअप से लौटाओ"।</p>`)};
+let lastW=innerWidth,rzT;
+addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(Math.abs(innerWidth-lastW)>40){lastW=innerWidth;if(cur==='aaj')render()}},250)});
+
+/* ============ शुरुआत ============ */
+function welcome(){S.welcomed=true;save();sheet(`${head('नमस्ते, ख़ुशी')}<div class="letter">ये रोशनाई है, तुम्हारी अपनी डायरी।
+यहाँ रोज़ का पन्ना लिखो, मन का हाल बताओ, पढ़ाई का हिसाब रखो, और अपनी तस्वीरें, डूडल, किताबें, गाने और गाँव के दोस्त सँभालकर रखो।
+सब कुछ सिर्फ़ इसी फ़ोन में रहता है। कोई और नहीं पढ़ सकता।
+कोने में कुछ बंद लिफ़ाफ़े भी रखे हैं। सही वक़्त पर खोलना।
+
+राही</div><p style="margin-top:14px"><button class="btn gul" data-act="welDone" style="width:100%">चलो शुरू करें</button></p>`)}
+ACT.welDone=()=>{S.welcomed=true;save();closeSheet()};
+
+(async()=>{await idbOpen();try{const raw=await iget('kv','state');if(raw){const d=typeof raw==='string'?JSON.parse(raw):raw;S=Object.assign(DEF(),d)}}catch(e){}
+  route();if(!S.welcomed)welcome();
+  try{if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+  try{navigator.storage?.persist?.()}catch(e){}})();
+}
+</script>
+</body>
+</html>

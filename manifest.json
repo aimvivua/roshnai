@@ -1,0 +1,102 @@
+{
+  "name": "रोशनाई · ख़ुशी की डायरी",
+  "short_name": "रोशनाई",
+  "description": "ख़ुशी की अपनी डायरी, पढ़ाई का साथी और यादों का कोना",
+  "lang": "hi",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7edf1",
+  "theme_color": "#2d3c91",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "./",
+  "categories": [
+    "education",
+    "lifestyle",
+    "productivity"
+  ],
+  "shortcuts": [
+    {
+      "name": "नया पन्ना लिखो",
+      "short_name": "नया पन्ना",
+      "url": "./index.html#likho",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "फ़ोकस टाइमर",
+      "short_name": "फ़ोकस",
+      "url": "./index.html#focus",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "बंद लिफ़ाफ़े",
+      "short_name": "लिफ़ाफ़े",
+      "url": "./index.html#chitthi",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "shot-home.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "आज: बोर्ड और NEET की उलटी गिनती, आज की पंक्ति, मन का हाल"
+    },
+    {
+      "src": "shot-padhai.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "पढ़ाई: NCERT के हर अध्याय का हिसाब"
+    },
+    {
+      "src": "shot-chitthi.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "बंद लिफ़ाफ़े: ख़ास पलों के लिए चिट्ठियाँ"
+    },
+    {
+      "src": "shot-wide.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "लैपटॉप पर रोशनाई"
+    }
+  ]
+}

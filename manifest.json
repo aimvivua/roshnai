@@ -1,8 +1,8 @@
 {
-  "name": "रोशनाई · ख़ुशी की डायरी",
-  "short_name": "रोशनाई",
-  "description": "ख़ुशी की अपनी डायरी, पढ़ाई का साथी और यादों का कोना",
-  "lang": "hi",
+  "name": "Roshnai · Khushi's diary",
+  "short_name": "Roshnai",
+  "description": "Khushi's own diary, study companion and corner for memories, in English and Hindi",
+  "lang": "en",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -36,8 +36,8 @@
   ],
   "shortcuts": [
     {
-      "name": "नया पन्ना लिखो",
-      "short_name": "नया पन्ना",
+      "name": "Write a new page",
+      "short_name": "New page",
       "url": "./index.html#likho",
       "icons": [
         {
@@ -47,9 +47,9 @@
       ]
     },
     {
-      "name": "फ़ोकस टाइमर",
-      "short_name": "फ़ोकस",
-      "url": "./index.html#focus",
+      "name": "Music",
+      "short_name": "Music",
+      "url": "./index.html#gaane",
       "icons": [
         {
           "src": "icon-192.png",
@@ -58,9 +58,9 @@
       ]
     },
     {
-      "name": "बंद लिफ़ाफ़े",
-      "short_name": "लिफ़ाफ़े",
-      "url": "./index.html#chitthi",
+      "name": "Focus timer",
+      "short_name": "Focus",
+      "url": "./index.html#focus",
       "icons": [
         {
           "src": "icon-192.png",
@@ -75,28 +75,28 @@
       "sizes": "780x1688",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "आज: बोर्ड और NEET की उलटी गिनती, आज की पंक्ति, मन का हाल"
+      "label": "Today: countdowns, today's line and a village morning"
     },
     {
       "src": "shot-padhai.png",
       "sizes": "780x1688",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "पढ़ाई: NCERT के हर अध्याय का हिसाब"
+      "label": "Music that plays right inside the app"
     },
     {
       "src": "shot-chitthi.png",
       "sizes": "780x1688",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "बंद लिफ़ाफ़े: ख़ास पलों के लिए चिट्ठियाँ"
+      "label": "The diary, under fireflies at night"
     },
     {
       "src": "shot-wide.png",
       "sizes": "1280x800",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "लैपटॉप पर रोशनाई"
+      "label": "Roshnai on a laptop"
     }
   ]
 }

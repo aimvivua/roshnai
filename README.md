@@ -1,9 +1,9 @@
-# रोशनाई
+# Roshnai · रोशनाई
 
-ख़ुशी की अपनी डायरी, पढ़ाई का साथी और यादों का कोना।
+Khushi's own diary, study companion and corner for memories. English by default, with Hindi in Settings.
 
-**ऐप खोलें:** https://aimvivua.github.io/roshnai/
+**Open the app:** https://aimvivua.github.io/roshnai/
 
-फ़ोन (Android, iPhone) और लैपटॉप पर इंस्टॉल हो जाती है, और बिना इंटरनेट के भी चलती है। सारा डेटा उसी डिवाइस में रहता है।
+Installs on phones (Android, iPhone) and laptops and works offline. Songs from YouTube play inside the app when online; songs added from the phone play offline. All data stays on the device.
 
 created by raahi

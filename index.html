@@ -15,7 +15,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Mukta:wght@400;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f7edf1,#14162d);--card:light-dark(#fffafc,#1e2142);--ink:light-dark(#1c2150,#f2ebf3);--mute:light-dark(#6a6687,#aaa4c6);--line:light-dark(#ead9e1,#30335f);--ind:light-dark(#2d3c91,#a3b3ff);--btxt:light-dark(#fff,#14162d);--gul:light-dark(#d83b57,#ff7a90);--haldi:#f0b429;--leaf:light-dark(#557a34,#9cc27a);--paper:light-dark(#fffdf7,#232649);--rule:light-dark(#dde3f4,#363c6e);--r:18px;--hf:'Tiro Devanagari Hindi',Georgia,serif;--bf:'Mukta',system-ui,sans-serif;--kf:'Kalam','Mukta',cursive}
+:root{color-scheme:light dark;--bg:#f7edf1;--card:#fffafc;--ink:#1c2150;--mute:#6a6687;--line:#ead9e1;--ind:#2d3c91;--btxt:#fff;--gul:#d83b57;--haldi:#f0b429;--leaf:#557a34;--paper:#fffdf7;--rule:#dde3f4;--r:18px;--hf:'Tiro Devanagari Hindi',Georgia,serif;--bf:'Mukta',system-ui,sans-serif;--kf:'Kalam','Mukta',cursive}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14162d;--card:#1e2142;--ink:#f2ebf3;--mute:#aaa4c6;--line:#30335f;--ind:#a3b3ff;--btxt:#14162d;--gul:#ff7a90;--leaf:#9cc27a;--paper:#232649;--rule:#363c6e}}
+:root[data-theme=dark]{--bg:#14162d;--card:#1e2142;--ink:#f2ebf3;--mute:#aaa4c6;--line:#30335f;--ind:#a3b3ff;--btxt:#14162d;--gul:#ff7a90;--leaf:#9cc27a;--paper:#232649;--rule:#363c6e}
+@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;--bg:light-dark(#f7edf1,#14162d);--card:light-dark(#fffafc,#1e2142);--ink:light-dark(#1c2150,#f2ebf3);--mute:light-dark(#6a6687,#aaa4c6);--line:light-dark(#ead9e1,#30335f);--ind:light-dark(#2d3c91,#a3b3ff);--btxt:light-dark(#fff,#14162d);--gul:light-dark(#d83b57,#ff7a90);--haldi:#f0b429;--leaf:light-dark(#557a34,#9cc27a);--paper:light-dark(#fffdf7,#232649);--rule:light-dark(#dde3f4,#363c6e);--r:18px;--hf:'Tiro Devanagari Hindi',Georgia,serif;--bf:'Mukta',system-ui,sans-serif;--kf:'Kalam','Mukta',cursive}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--bf);overflow-x:clip;padding-bottom:calc(86px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
@@ -141,7 +144,7 @@ nav.bar a.on{color:var(--gul)}
 .mh{font-family:var(--hf);font-size:20px;margin:18px 0 4px;color:var(--mute)}
 .paper{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
 .paper.line textarea,.paper.line .txt{background-image:repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px);background-attachment:local}
-.paper.purana{background-color:light-dark(#f4e6cb,#2d2a40)}
+.paper.purana{background-color:#f4e6cb}@supports (color:light-dark(#000,#fff)){.paper.purana{background-color:light-dark(#f4e6cb,#2d2a40)}}
 .paper textarea{width:100%;border:0;background:transparent;line-height:32px;padding:0;min-height:360px;border-radius:0}
 .paper .txt{line-height:32px;white-space:pre-wrap}
 .hand textarea,.hand .txt{font-family:var(--kf);font-size:20px}
